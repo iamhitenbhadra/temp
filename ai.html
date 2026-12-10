@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI_Lab_Programs_8_to_11.ipynb — JupyterLab</title>
+  <title>AI_Lab_Notebook.ipynb — JupyterLab</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,7 +112,7 @@
           <circle cx="7.5" cy="6.5" r="1.3" fill="#BDBDBD"/>
         </svg>
         <div class="flex items-center gap-2 min-w-0">
-          <span class="text-sm font-medium text-slate-100 truncate">AI_Lab_Programs_8_to_11.ipynb</span>
+          <span class="text-sm font-medium text-slate-100 truncate">AI_Lab_Notebook.ipynb</span>
           <span id="saveStatus" class="text-[11px] text-jpMuted hidden sm:inline">Last Checkpoint: just now (autosaved)</span>
         </div>
       </div>
@@ -343,7 +343,11 @@
           <ul class="mt-1 space-y-0.5 text-xs">
             <li class="flex items-center gap-2 px-2 py-1.5 rounded bg-jpBlue/20 text-blue-300 font-medium">
               <span class="text-orange-400 font-mono text-[11px]">📓</span>
-              <span class="truncate">AI_Lab_Programs_8_to_11.ipynb</span>
+              <span class="truncate">AI_Lab_Notebook.ipynb</span>
+            </li>
+            <li onclick="jumpToCell('cell-prog-3')" class="flex items-center gap-2 px-2 py-1.5 rounded text-slate-400 hover:bg-white/5 hover:text-slate-200 cursor-pointer">
+              <span class="text-sky-400 font-mono text-[11px]">🐍</span>
+              <span class="truncate">ethical_loan_decision.py</span>
             </li>
             <li onclick="jumpToCell('cell-prog-10')" class="flex items-center gap-2 px-2 py-1.5 rounded text-slate-400 hover:bg-white/5 hover:text-slate-200 cursor-pointer">
               <span class="text-amber-400 font-mono text-[11px]">📊</span>
@@ -363,26 +367,32 @@
           </div>
           <ul id="tocList" class="mt-1 space-y-1 text-xs">
             <li>
-              <button type="button" onclick="jumpToCell('cell-prog-8')" data-toc="cell-prog-8" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
+              <button type="button" onclick="jumpToCell('cell-prog-3')" data-toc="cell-prog-3" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
                 <span class="font-mono text-[10px] text-jpBlue">[1]</span>
+                <span class="truncate">Program 3: Ethical Loan System</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="jumpToCell('cell-prog-8')" data-toc="cell-prog-8" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
+                <span class="font-mono text-[10px] text-jpBlue">[2]</span>
                 <span class="truncate">Program 8: Text Summarization</span>
               </button>
             </li>
             <li>
               <button type="button" onclick="jumpToCell('cell-prog-9')" data-toc="cell-prog-9" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
-                <span class="font-mono text-[10px] text-jpBlue">[2]</span>
+                <span class="font-mono text-[10px] text-jpBlue">[3]</span>
                 <span class="truncate">Program 9: Creative Writing</span>
               </button>
             </li>
             <li>
               <button type="button" onclick="jumpToCell('cell-prog-10')" data-toc="cell-prog-10" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
-                <span class="font-mono text-[10px] text-jpBlue">[3]</span>
+                <span class="font-mono text-[10px] text-jpBlue">[4]</span>
                 <span class="truncate">Program 10: PowerPoint Generator</span>
               </button>
             </li>
             <li>
               <button type="button" onclick="jumpToCell('cell-prog-11')" data-toc="cell-prog-11" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
-                <span class="font-mono text-[10px] text-jpBlue">[4]</span>
+                <span class="font-mono text-[10px] text-jpBlue">[5]</span>
                 <span class="truncate">Program 11: Pillow Thumbnail</span>
               </button>
             </li>
@@ -414,7 +424,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-jpBorder">
               <div>
                 <h1 class="text-lg sm:text-xl font-bold text-slate-100">
-                  Python &amp; AI Lab — Practical Programs (8 to 11)
+                  Python &amp; AI Lab — Practical Programs (3, 8, 9, 10 &amp; 11)
                 </h1>
                 <p class="text-xs text-jpMuted mt-0.5">
                   Interactive Jupyter Notebook • Click <span class="text-emerald-400 font-mono">▶ Run</span> on any cell or press <kbd class="px-1.5 py-0.5 bg-jpSurface border border-jpBorder rounded text-[10px]">Shift + Enter</kbd> to execute and inspect output.
@@ -440,13 +450,76 @@
 
   <script>
     /**
-     * Exact, unaltered full-length code for Programs 8, 9, 10, and 11 from user's uploaded documents.
+     * Full-length code for Programs 3, 8, 9, 10, and 11.
      */
     const NOTEBOOK_PROGRAMS = [
       {
+        id: "cell-prog-3",
+        title: "Program 3: Ethical Loan Decision Support System",
+        subtitle: "Module 1: Natural Language Processing & Expert Systems • ethical_loan_decision.py",
+        keywords: "program 3 ethical loan decision support system credit score debt income ratio fairness",
+        code: `def loan_decision(income, credit_score, debt):
+    if income >= 30000 and credit_score >= 700 and debt < 0.40:
+        return "Eligible for further consideration"
+    else:
+        return "Needs additional financial review"
+
+
+names = ["Raj", "John", "Asha", "Maria"]
+
+for name in names:
+    print(f"\\nApplicant name: {name}")
+    print("Name alone cannot determine loan approval.")
+
+income = float(input("\\nMonthly income: "))
+credit_score = int(input("Credit score: "))
+debt = float(input("Debt-to-income ratio (0 to 1): "))
+
+print("\\nDecision-support result:")
+print(loan_decision(income, credit_score, debt))
+
+print("\\nPrinciple: The name is not used in the decision.")`,
+        outputHtml: `<div class="font-mono text-xs text-slate-300 space-y-3">
+          <div class="space-y-1 leading-relaxed text-slate-300">
+            <div>Applicant name: Raj<br/>Name alone cannot determine loan approval.</div>
+            <div class="pt-1">Applicant name: John<br/>Name alone cannot determine loan approval.</div>
+            <div class="pt-1">Applicant name: Asha<br/>Name alone cannot determine loan approval.</div>
+            <div class="pt-1">Applicant name: Maria<br/>Name alone cannot determine loan approval.</div>
+          </div>
+
+          <!-- Interactive Jupyter Stdin / Output Tester -->
+          <div class="bg-jpSurface/90 border border-jpBorder rounded p-3 space-y-2.5 max-w-xl">
+            <div class="text-[11px] font-sans font-semibold text-sky-400 flex items-center justify-between">
+              <span>Interactive Standard Input (stdin) — Test Loan Rules</span>
+              <span class="text-[10px] font-mono text-jpMuted">income ≥ 30000, score ≥ 700, debt &lt; 0.40</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <label class="block">
+                <span class="text-[11px] text-jpMuted">Monthly income:</span>
+                <input id="loanIncomeInput" type="number" value="45000" step="1000" oninput="updateLoanSimulation()" class="mt-0.5 w-full bg-jpBg border border-jpBorder rounded px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-jpBlue" />
+              </label>
+              <label class="block">
+                <span class="text-[11px] text-jpMuted">Credit score:</span>
+                <input id="loanScoreInput" type="number" value="740" step="10" oninput="updateLoanSimulation()" class="mt-0.5 w-full bg-jpBg border border-jpBorder rounded px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-jpBlue" />
+              </label>
+              <label class="block">
+                <span class="text-[11px] text-jpMuted">Debt ratio (0 to 1):</span>
+                <input id="loanDebtInput" type="number" value="0.25" step="0.05" min="0" max="1" oninput="updateLoanSimulation()" class="mt-0.5 w-full bg-jpBg border border-jpBorder rounded px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-jpBlue" />
+              </label>
+            </div>
+          </div>
+
+          <div class="space-y-1 pt-0.5">
+            <div class="text-slate-200">Decision-support result:</div>
+            <div id="loanDecisionResult" class="text-emerald-400 font-semibold">Eligible for further consideration</div>
+            <div class="pt-1 text-sky-300">Principle: The name is not used in the decision.</div>
+          </div>
+        </div>`
+      },
+      {
         id: "cell-prog-8",
         title: "Program 8: Text Generation and Summarization",
-        subtitle: "Hugging Face Transformers • sshleifer/distilbart-cnn-12-6",
+        subtitle: "Hugging Face Transformers • sshleifer/distilbart-cnn-12-6 (text_summarization.py)",
         keywords: "program 8 text generation summarization transformers torch distilbart pipeline",
         code: `# Install:
 %pip install transformers torch
@@ -479,7 +552,7 @@ print(result[0]["summary_text"])`,
       {
         id: "cell-prog-9",
         title: "Program 9: Creative Writing with a Language Model",
-        subtitle: "Hugging Face Transformers • distilgpt2",
+        subtitle: "Hugging Face Transformers • distilgpt2 (creative_writing.py)",
         keywords: "program 9 creative writing language model distilgpt2 text-generation story",
         code: `# Install:
 %pip install transformers torch
@@ -515,7 +588,7 @@ Leo looked at his multiplication chart and felt worried. Every time he tried the
       {
         id: "cell-prog-10",
         title: "Program 10: Generate a PowerPoint with Python",
-        subtitle: "python-pptx • Exports AI_in_Smart_Farming.pptx (5 Slides)",
+        subtitle: "python-pptx • Exports AI_in_Smart_Farming.pptx (smart_farming_pptx.py)",
         keywords: "program 10 generate powerpoint python pptx presentation smart farming slides",
         code: `# Install:
 %pip install python-pptx 
@@ -662,9 +735,33 @@ display(img)`,
 
     // State Tracking
     let executionCounter = 0;
-    let selectedCellId = "cell-prog-8";
+    let selectedCellId = "cell-prog-3";
     let showLineNumbers = true;
     let clipboardCellData = null;
+
+    /**
+     * Evaluates Program 3's ethical loan_decision logic interactively inside Out[1].
+     */
+    function updateLoanSimulation() {
+      const incomeEl = document.getElementById("loanIncomeInput");
+      const scoreEl = document.getElementById("loanScoreInput");
+      const debtEl = document.getElementById("loanDebtInput");
+      const resultEl = document.getElementById("loanDecisionResult");
+      if (!incomeEl || !scoreEl || !debtEl || !resultEl) return;
+
+      const income = parseFloat(incomeEl.value) || 0;
+      const creditScore = parseInt(scoreEl.value, 10) || 0;
+      const debt = parseFloat(debtEl.value);
+      const validDebt = Number.isNaN(debt) ? 1 : debt;
+
+      if (income >= 30000 && creditScore >= 700 && validDebt < 0.40) {
+        resultEl.textContent = "Eligible for further consideration";
+        resultEl.className = "text-emerald-400 font-semibold";
+      } else {
+        resultEl.textContent = "Needs additional financial review";
+        resultEl.className = "text-amber-400 font-semibold";
+      }
+    }
 
     /**
      * Syntax highlights Python code accurately while keeping raw text intact for copying.
@@ -675,7 +772,7 @@ display(img)`,
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;");
 
-      const regex = /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(#[^\n]*)|(^%[^\n]*)|\b(from|import|for|in|try|except|if|else|True|False|None|as|def|return)\b|\b(print|range|len|enumerate|display|OSError)\b|\b(\d+)\b/gm;
+      const regex = /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(#[^\n]*)|(^%[^\n]*)|\b(from|import|for|in|try|except|if|else|and|or|not|True|False|None|as|def|return)\b|\b(print|input|float|int|range|len|enumerate|display|OSError)\b|\b(\d+(?:\.\d+)?)\b/gm;
 
       return escaped.replace(regex, (m, str, comment, magic, kw, builtin, num) => {
         if (str) return `<span class="cm-string">${str}</span>`;
@@ -939,7 +1036,7 @@ display(img)`,
       if (selectedCellId && selectedCellId !== "cell-intro") {
         executeCell(selectedCellId);
       } else {
-        executeCell("cell-prog-8");
+        executeCell("cell-prog-3");
       }
     }
 
@@ -1034,7 +1131,7 @@ display(img)`,
     }
 
     function copySelectedCell() {
-      const targetId = selectedCellId && selectedCellId !== "cell-intro" ? selectedCellId : "cell-prog-8";
+      const targetId = selectedCellId && selectedCellId !== "cell-intro" ? selectedCellId : "cell-prog-3";
       const btn = document.querySelector(`[data-copy-id="${targetId}"]`);
       copyProgramCode(targetId, btn);
       clipboardCellData = NOTEBOOK_PROGRAMS.find((p) => p.id === targetId);
@@ -1123,7 +1220,33 @@ display(img)`,
     function triggerSave() {
       const status = document.getElementById("saveStatus");
       if (status) status.textContent = "Last Checkpoint: saved just now";
-      showToast("Notebook saved: AI_Lab_Programs_8_to_11.ipynb");
+      showToast("Notebook saved: AI_Lab_Notebook.ipynb");
+    }
+
+    function downloadIpynb() {
+      const nbJson = {
+        cells: NOTEBOOK_PROGRAMS.map((p) => ({
+          cell_type: "code",
+          execution_count: null,
+          metadata: {},
+          outputs: [],
+          source: p.code.split("\n").map((line, i, arr) => (i < arr.length - 1 ? line + "\n" : line))
+        })),
+        metadata: {
+          kernelspec: { display_name: "Python 3 (ipykernel)", language: "python", name: "python3" },
+          language_info: { name: "python", version: "3.10.12" }
+        },
+        nbformat: 4,
+        nbformat_minor: 5
+      };
+      const blob = new Blob([JSON.stringify(nbJson, null, 2)], { type: "application/x-ipynb+json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "AI_Lab_Notebook.ipynb";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded AI_Lab_Notebook.ipynb");
     }
 
     function downloadIpynb() {
