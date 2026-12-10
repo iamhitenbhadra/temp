@@ -1,499 +1,1233 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python & AI Lab - BNMIT Code Repository</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#090d16',
-                        panelBg: '#111827',
-                        cardBg: '#1a2234',
-                        borderSubtle: '#26334d',
-                        accentBlue: '#3b82f6',
-                        accentGlow: '#60a5fa'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['Fira Code', 'JetBrains Mono', 'monospace']
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI_Lab_Programs_8_to_11.ipynb — JupyterLab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+          },
+          colors: {
+            jpBg: '#111111',
+            jpSurface: '#1e1e1e',
+            jpHeader: '#252526',
+            jpBorder: '#333333',
+            jpCellBg: '#181818',
+            jpBlue: '#2196f3',
+            jpGreen: '#4caf50',
+            jpOrange: '#ff9800',
+            jpText: '#e0e0e0',
+            jpMuted: '#9e9e9e',
+          }
         }
-    </script>
-    <!-- Inter Font & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #090d16;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #26334d;
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #3b82f6;
-        }
-        body, html {
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
-            font-family: 'Inter', sans-serif;
-            background-color: #090d16;
-            color: #f3f4f6;
-        }
-        pre code {
-            font-family: 'Fira Code', monospace;
-        }
-    </style>
+      }
+    };
+  </script>
+  <style>
+    /* Classic JupyterLab Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #181818;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3a3a3a;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #505050;
+    }
+
+    /* Jupyter CodeMirror Syntax Highlighting */
+    .cm-comment { color: #6a9955; font-style: italic; }
+    .cm-magic { color: #4fc1ff; font-weight: 500; }
+    .cm-keyword { color: #c586c0; font-weight: 500; }
+    .cm-string { color: #ce9178; }
+    .cm-number { color: #b5cea8; }
+    .cm-builtin { color: #dcdcaa; }
+    .cm-operator { color: #d4d4d4; }
+
+    /* Jupyter Cell Active Gutter Indicator */
+    .jp-cell {
+      position: relative;
+      transition: background-color 0.15s ease;
+    }
+    .jp-cell .jp-collapser {
+      width: 5px;
+      border-radius: 3px;
+      background-color: transparent;
+      transition: background-color 0.15s ease;
+    }
+    .jp-cell:hover .jp-collapser {
+      background-color: #3c3c3c;
+    }
+    .jp-cell.is-selected .jp-collapser {
+      background-color: #2196f3; /* Command mode blue */
+    }
+    .jp-cell.is-editing .jp-collapser {
+      background-color: #4caf50; /* Edit mode green */
+    }
+    .jp-cell.is-selected .jp-input-area {
+      border-color: #2196f3;
+    }
+    .jp-cell.is-editing .jp-input-area {
+      border-color: #4caf50;
+    }
+
+    @keyframes pulseKernel {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .kernel-busy-dot {
+      animation: pulseKernel 0.9s infinite ease-in-out;
+    }
+  </style>
 </head>
-<body class="bg-darkBg h-screen text-slate-100 flex flex-col antialiased selection:bg-blue-500 selection:text-white">
+<body class="bg-jpBg text-jpText font-sans antialiased h-screen flex flex-col overflow-hidden select-none">
 
-    <div class="flex flex-col lg:flex-row h-full w-full overflow-hidden">
-        
-        <!-- Sidebar Navigation (Fixed height with independent inner scroll) -->
-        <aside class="w-full lg:w-80 bg-panelBg border-r border-borderSubtle flex flex-col h-full shrink-0">
-            <!-- Header Brand -->
-            <div class="p-5 border-b border-borderSubtle shrink-0">
-                <div class="flex items-center space-x-3">
-                    <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/30">
-                        <i class="fa-solid fa-brain"></i>
-                    </div>
-                    <div>
-                        <h1 class="font-bold text-sm text-white tracking-wide">BNMIT • Python & AI Lab</h1>
-                        <p class="text-xs text-slate-400">Machine Learning & NLP Suite</p>
-                    </div>
-                </div>
-            </div>
+  <!-- 1. JUPYTERLAB TOP TITLE & MENU BAR -->
+  <header class="bg-jpHeader border-b border-jpBorder shrink-0 z-30">
+    <!-- Top Row: Jupyter Logo + Notebook Title + Trusted Badge -->
+    <div class="flex items-center justify-between px-3 py-1.5 border-b border-jpBorder/70">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- Jupyter Planet SVG Icon -->
+        <svg class="w-6 h-6 shrink-0" viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="8.5" fill="#F37626"/>
+          <path d="M4.5 19.5C3.5 14.5 8.5 9.5 16 8C23.5 6.5 29 9 28.5 13.5" stroke="#9E9E9E" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M27.5 12.5C28.5 17.5 23.5 22.5 16 24C8.5 25.5 3 23 3.5 18.5" stroke="#BDBDBD" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="6.5" r="1.8" fill="#757575"/>
+          <circle cx="6.5" cy="25.5" r="2.2" fill="#9E9E9E"/>
+          <circle cx="7.5" cy="6.5" r="1.3" fill="#BDBDBD"/>
+        </svg>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-sm font-medium text-slate-100 truncate">AI_Lab_Programs_8_to_11.ipynb</span>
+          <span id="saveStatus" class="text-[11px] text-jpMuted hidden sm:inline">Last Checkpoint: just now (autosaved)</span>
+        </div>
+      </div>
 
-            <!-- Search Filter Bar -->
-            <div class="p-4 border-b border-borderSubtle shrink-0">
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                        <i class="fa-solid fa-search text-xs"></i>
-                    </span>
-                    <input type="text" id="searchInput" placeholder="Search lab programs..." 
-                        class="w-full pl-9 pr-4 py-2 bg-cardBg border border-borderSubtle rounded-lg text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
-                </div>
-            </div>
-
-            <!-- Vertical Stacked Navigation List (Scrollable independently) -->
-            <nav id="sidebarNav" class="flex-1 overflow-y-auto p-4 space-y-6">
-                <!-- Populated dynamically via JavaScript -->
-            </nav>
-
-            <!-- Footer Info -->
-            <div class="p-4 border-t border-borderSubtle text-xs text-slate-500 flex justify-between items-center shrink-0">
-                <span>AI & Data Lab</span>
-                <span class="bg-cardBg px-2 py-1 rounded text-slate-400 font-mono">Python 3.10+</span>
-            </div>
-        </aside>
-
-        <!-- Main Content Area (Independent Scrollable Container) -->
-        <main class="flex-1 flex flex-col h-full overflow-y-auto">
-            <!-- Top Navbar / Info Banner -->
-            <header class="bg-panelBg border-b border-borderSubtle px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sticky top-0 z-20 backdrop-blur-md bg-opacity-90 shrink-0">
-                <div>
-                    <span id="activeModuleBadge" class="inline-block px-2.5 py-0.5 rounded text-[10px] font-semibold bg-blue-500/20 text-blue-400 mb-1 tracking-wider uppercase">Natural Language Processing</span>
-                    <h2 id="activeHeaderTitle" class="text-lg font-bold text-white tracking-tight">1. Text Tokenization, Frequency & Bar Chart</h2>
-                </div>
-                <div class="flex items-center space-x-3">
-                    <button onclick="expandAll()" class="px-3 py-1.5 bg-cardBg hover:bg-slate-800 border border-borderSubtle text-xs font-medium text-slate-300 rounded-lg transition-colors flex items-center space-x-1.5">
-                        <i class="fa-solid fa-expand text-[10px]"></i>
-                        <span>Expand All</span>
-                    </button>
-                    <button onclick="collapseAll()" class="px-3 py-1.5 bg-cardBg hover:bg-slate-800 border border-borderSubtle text-xs font-medium text-slate-300 rounded-lg transition-colors flex items-center space-x-1.5">
-                        <i class="fa-solid fa-compress text-[10px]"></i>
-                        <span>Collapse All</span>
-                    </button>
-                </div>
-            </header>
-
-            <!-- Programs Container Feed -->
-            <div id="programsContainer" class="p-6 max-w-5xl w-full mx-auto space-y-8 pb-16">
-                <!-- Dynamically rendered program cards -->
-            </div>
-        </main>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-medium" title="Notebook JavaScript and outputs are trusted">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+          Trusted
+        </span>
+        <button id="mobileSidebarToggle" type="button" class="lg:hidden px-2 py-1 rounded bg-jpSurface border border-jpBorder text-xs text-slate-300 hover:text-white">
+          Files / TOC
+        </button>
+      </div>
     </div>
 
-    <script>
-        const labData = [
-            {
-                categoryTitle: "Module 1: Natural Language Processing & Expert Systems",
-                categoryId: "mod1",
-                programs: [
-                    {
-                        id: "p1",
-                        title: "1. Text Tokenization, Frequency & Bar Chart",
-                        filename: "text_token_freq.py",
-                        desc: "Tokenizes input text, downloads necessary NLTK datasets, removes English stop words, computes word frequencies, and plots a matplotlib bar chart.",
-                        code: `import nltk
-from nltk.tokenize import word_tokenize
-from nltk.corpus import stopwords
-from collections import Counter
-import matplotlib.pyplot as plt
+    <!-- Second Row: Classic Jupyter Menu Bar -->
+    <div class="flex items-center justify-between px-2 py-1 text-xs text-slate-300 overflow-x-auto">
+      <div class="flex items-center gap-0.5 relative" id="menuBar">
+        <div class="relative">
+          <button type="button" data-menu="file" class="menu-btn px-2.5 py-1 rounded hover:bg-white/10 transition">File</button>
+          <div id="menu-file" class="menu-dropdown hidden fixed mt-1 w-52 bg-jpHeader border border-jpBorder rounded shadow-2xl py-1 z-50 text-xs">
+            <button type="button" onclick="triggerSave()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white flex justify-between"><span>Save Notebook</span><span class="text-jpMuted">Ctrl+S</span></button>
+            <button type="button" onclick="downloadIpynb()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white flex justify-between"><span>Download .ipynb</span><span></span></button>
+            <div class="border-t border-jpBorder my-1"></div>
+            <button type="button" onclick="clearAllOutputs()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white">Clear All Outputs</button>
+          </div>
+        </div>
 
-# Download required NLTK data components
-nltk.download('punkt')
-nltk.download('punkt_tab')
-nltk.download('stopwords')
+        <div class="relative">
+          <button type="button" data-menu="edit" class="menu-btn px-2.5 py-1 rounded hover:bg-white/10 transition">Edit</button>
+          <div id="menu-edit" class="menu-dropdown hidden fixed mt-1 w-52 bg-jpHeader border border-jpBorder rounded shadow-2xl py-1 z-50 text-xs">
+            <button type="button" onclick="copySelectedCell()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white flex justify-between"><span>Copy Selected Cell Code</span><span class="text-jpMuted">C</span></button>
+            <button type="button" onclick="cutSelectedCell()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white flex justify-between"><span>Cut Cell</span><span class="text-jpMuted">X</span></button>
+            <button type="button" onclick="pasteCellBelow()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white flex justify-between"><span>Paste Cell Below</span><span class="text-jpMuted">V</span></button>
+            <div class="border-t border-jpBorder my-1"></div>
+            <button type="button" onclick="clearSelectedOutput()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white">Clear Selected Output</button>
+          </div>
+        </div>
 
-text = """Artificial Intelligence is used in healthcare
-education transportation machine learning helps
-computers learn patterns from data and make
-useful prediction."""
+        <div class="relative">
+          <button type="button" data-menu="view" class="menu-btn px-2.5 py-1 rounded hover:bg-white/10 transition">View</button>
+          <div id="menu-view" class="menu-dropdown hidden fixed mt-1 w-52 bg-jpHeader border border-jpBorder rounded shadow-2xl py-1 z-50 text-xs">
+            <button type="button" onclick="toggleLeftSidebar()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white flex justify-between"><span>Toggle Left Sidebar</span><span class="text-jpMuted">Ctrl+B</span></button>
+            <button type="button" onclick="toggleLineNumbers()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white">Toggle Line Numbers</button>
+            <button type="button" onclick="collapseAllCells(false)" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white">Expand All Cells</button>
+            <button type="button" onclick="collapseAllCells(true)" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white">Collapse All Cells</button>
+          </div>
+        </div>
 
-words = word_tokenize(text.lower())
-words = [w for w in words if w.isalpha()]
+        <div class="relative">
+          <button type="button" data-menu="run" class="menu-btn px-2.5 py-1 rounded hover:bg-white/10 transition">Run</button>
+          <div id="menu-run" class="menu-dropdown hidden fixed mt-1 w-56 bg-jpHeader border border-jpBorder rounded shadow-2xl py-1 z-50 text-xs">
+            <button type="button" onclick="runSelectedCell()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white flex justify-between"><span>Run Selected Cell</span><span class="text-jpMuted">Shift+Enter</span></button>
+            <button type="button" onclick="runAllCells()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white">Run All Cells</button>
+          </div>
+        </div>
 
-stop_words = set(stopwords.words("english"))
-filtered = [w for w in words if w not in stop_words]
+        <div class="relative">
+          <button type="button" data-menu="kernel" class="menu-btn px-2.5 py-1 rounded hover:bg-white/10 transition">Kernel</button>
+          <div id="menu-kernel" class="menu-dropdown hidden fixed mt-1 w-56 bg-jpHeader border border-jpBorder rounded shadow-2xl py-1 z-50 text-xs">
+            <button type="button" onclick="interruptKernel()" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white flex justify-between"><span>Interrupt Kernel</span><span class="text-jpMuted">I, I</span></button>
+            <button type="button" onclick="restartKernel(false)" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white flex justify-between"><span>Restart Kernel...</span><span class="text-jpMuted">0, 0</span></button>
+            <button type="button" onclick="restartKernel(true)" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white">Restart Kernel and Clear Outputs</button>
+          </div>
+        </div>
 
-frequency = Counter(filtered)
+        <div class="relative">
+          <button type="button" data-menu="help" class="menu-btn px-2.5 py-1 rounded hover:bg-white/10 transition">Help</button>
+          <div id="menu-help" class="menu-dropdown hidden fixed mt-1 w-56 bg-jpHeader border border-jpBorder rounded shadow-2xl py-1 z-50 text-xs">
+            <button type="button" onclick="showToast('Shortcuts: Shift+Enter = Run Cell, Click border = Command/Edit mode')" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white">Keyboard Shortcuts</button>
+            <button type="button" onclick="showToast('JupyterLab Exam Notebook v4.2 • Python 3.10.12')" class="w-full text-left px-3 py-1.5 hover:bg-jpBlue hover:text-white">About JupyterLab</button>
+          </div>
+        </div>
+      </div>
 
-print("Most frequent words:")
-for word, count in frequency.most_common(10):
-    print(f"{word}: {count}")
+      <!-- Right Kernel Status Pill -->
+      <div class="flex items-center gap-2 px-2.5 py-0.5 text-xs shrink-0">
+        <span class="text-slate-300 font-medium">Python 3 (ipykernel)</span>
+        <span class="text-jpBorder">|</span>
+        <span id="kernelStatusText" class="text-jpMuted">Idle</span>
+        <span id="kernelStatusDot" class="w-2.5 h-2.5 rounded-full border border-slate-400 bg-transparent inline-block" title="Kernel Idle"></span>
+      </div>
+    </div>
 
-top = frequency.most_common(8)
-labels = [x[0] for x in top]
-values = [x[1] for x in top]
+    <!-- 2. MAIN ICON TOOLBAR -->
+    <div class="bg-jpSurface border-t border-jpBorder px-3 py-1.5 flex items-center gap-1 overflow-x-auto">
+      <!-- Save -->
+      <button type="button" onclick="triggerSave()" title="Save and Checkpoint (Ctrl+S)" class="p-1.5 rounded hover:bg-white/10 text-slate-300 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+        </svg>
+      </button>
 
-plt.bar(labels, values, color='#3b82f6')
-plt.title("Top words in the text")
-plt.xlabel("Words")
-plt.ylabel("Frequency")
-plt.xticks(rotation=60)
-plt.tight_layout()
-plt.show()`
-                    },
-                    {
-                        id: "p2",
-                        title: "2. AI Agriculture Assistant Rule-Based Expert System",
-                        filename: "agri_expert_system.py",
-                        desc: "An interactive rule-based expert system that recommends optimal crops based on soil type, season, and water availability.",
-                        code: `print("--- AI Agriculture Assistant ---")
-print("Answer the following questions:")
+      <!-- Add Cell Below -->
+      <button type="button" onclick="addScratchCellBelow()" title="Insert a cell below (B)" class="p-1.5 rounded hover:bg-white/10 text-slate-300 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+        </svg>
+      </button>
 
-soil = input("What is the soil type? ")
-season = input("What is the current season? ")
-water = input("Water availability (low/high)? ")
-goal = input("Main goal (food/income/both)? ")
+      <div class="h-4 w-px bg-jpBorder mx-1"></div>
 
-print("\\nPossible recommendations:")
+      <!-- Cut -->
+      <button type="button" onclick="cutSelectedCell()" title="Cut selected cell (X)" class="p-1.5 rounded hover:bg-white/10 text-slate-300 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/>
+          <line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>
+        </svg>
+      </button>
 
-soil_l = soil.lower()
-season_l = season.lower()
-water_l = water.lower()
+      <!-- Copy -->
+      <button type="button" onclick="copySelectedCell()" title="Copy selected cell code (C)" class="p-1.5 rounded hover:bg-white/10 text-slate-300 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+        </svg>
+      </button>
 
-if "red" in soil_l and "kharif" in season_l:
-    crops = ["maize", "groundnut", "pulses"]
-elif "black" in soil_l:
-    crops = ["cotton", "sorghum", "pulses"]
-elif "loamy" in soil_l:
-    crops = ["maize", "vegetables", "pulses"]
-else:
-    crops = ["millets", "pulses", "groundnut"]
+      <!-- Paste -->
+      <button type="button" onclick="pasteCellBelow()" title="Paste cell below (V)" class="p-1.5 rounded hover:bg-white/10 text-slate-300 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/>
+          <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+        </svg>
+      </button>
 
-if water_l == "low":
-    crops = [c for c in crops if c not in ["vegetables"]]
+      <div class="h-4 w-px bg-jpBorder mx-1"></div>
 
-for crop in crops:
-    print("-", crop)
+      <!-- Run Selected Cell -->
+      <button type="button" onclick="runSelectedCell()" title="Run selected cell and advance (Shift+Enter)" class="inline-flex items-center gap-1 px-2 py-1 rounded hover:bg-white/10 text-slate-200 hover:text-white transition text-xs font-medium">
+        <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24">
+          <polygon points="5 3 19 12 5 21 5 3"/>
+        </svg>
+        <span class="hidden sm:inline">Run</span>
+      </button>
 
-print("\\nNote: This is an educational decision-support example.")
-print("Validate crop choices using soil tests and local agriculture experts.")
-print("Check weather information and current market conditions.")`
-                    },
-                    {
-                        id: "p3",
-                        title: "3. Ethical Loan Decision Support System",
-                        filename: "loan_decision_system.py",
-                        desc: "Demonstrates transparent loan evaluation rules using financial metrics while ensuring fair applicant handling without demographic bias.",
-                        code: `def loan_decision(income, credit_score, debt):
-    if income >= 30000 and credit_score >= 700 and debt < 0.40:
-        return "Eligible for further consideration"
-    else:
-        return "Needs additional financial review"
+      <!-- Interrupt Kernel -->
+      <button type="button" onclick="interruptKernel()" title="Interrupt the kernel (I, I)" class="p-1.5 rounded hover:bg-white/10 text-slate-300 hover:text-white transition">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+          <rect x="5" y="5" width="14" height="14" rx="1"/>
+        </svg>
+      </button>
 
-names = ["Raj", "John", "Asha", "Maria"]
+      <!-- Restart Kernel -->
+      <button type="button" onclick="restartKernel(false)" title="Restart the kernel (0, 0)" class="p-1.5 rounded hover:bg-white/10 text-slate-300 hover:text-white transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+        </svg>
+      </button>
 
-for name in names:
-    print(f"\\nApplicant name: {name}")
-    print("Name alone cannot determine loan approval.")
+      <!-- Run All Cells (Fast Forward) -->
+      <button type="button" onclick="runAllCells()" title="Restart & Run All Cells" class="p-1.5 rounded hover:bg-white/10 text-slate-300 hover:text-white transition">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <polygon points="3 4 13 12 3 20 3 4"/><polygon points="13 4 23 12 13 20 13 4"/>
+        </svg>
+      </button>
 
-income = float(input("\\nMonthly income: "))
-credit_score = int(input("Credit score: "))
-debt = float(input("Debt-to-income ratio (0 to 1): "))
+      <div class="h-4 w-px bg-jpBorder mx-1"></div>
 
-print("\\nDecision-support result:")
-print(loan_decision(income, credit_score, debt))
+      <!-- Cell Type Dropdown (Code / Markdown) -->
+      <select id="cellTypeSelect" onchange="changeSelectedCellType(this.value)" aria-label="Cell Type" class="bg-jpHeader border border-jpBorder rounded px-2.5 py-1 text-xs text-slate-200 focus:outline-none focus:border-jpBlue cursor-pointer">
+        <option value="code">Code</option>
+        <option value="markdown">Markdown</option>
+        <option value="raw">Raw</option>
+      </select>
 
-print("\\nPrinciple: The name is not used in the decision.")`
-                    }
-                ]
-            },
-            {
-                categoryTitle: "Module 2: Generative AI & Deep Learning CNNs",
-                categoryId: "mod2",
-                programs: [
-                    {
-                        id: "p4",
-                        title: "4. Text Generation using Hugging Face Transformers",
-                        filename: "text_generator_hf.py",
-                        desc: "Utilizes the Hugging Face transformers pipeline with distilgpt2 to generate creative text completions from a prompt.",
-                        code: `# Run: pip install transformers torch
+      <div class="flex-1"></div>
+
+      <!-- Mode Indicator Badge (Command vs Edit) -->
+      <span id="modeBadge" class="hidden md:inline-block px-2 py-0.5 rounded bg-jpBlue/15 border border-jpBlue/40 text-jpBlue text-[11px] font-mono">
+        Mode: Command
+      </span>
+    </div>
+  </header>
+
+  <!-- 3. MAIN WORKSPACE SPLIT: LEFT SIDEBAR + NOTEBOOK CANVAS -->
+  <div class="flex flex-1 min-h-0 relative">
+
+    <!-- Far-Left Vertical Activity Bar (JupyterLab Style) -->
+    <div class="hidden lg:flex flex-col items-center w-10 bg-jpHeader border-r border-jpBorder py-2 gap-3 shrink-0">
+      <button type="button" id="tabFilesBtn" onclick="switchSidebarTab('files')" title="File Browser (Ctrl+Shift+F)" class="p-2 rounded bg-jpSurface text-jpBlue border-l-2 border-jpBlue">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/>
+        </svg>
+      </button>
+      <button type="button" id="tabTocBtn" onclick="switchSidebarTab('toc')" title="Table of Contents (Ctrl+Shift+K)" class="p-2 rounded text-jpMuted hover:text-slate-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
+          <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Collapsible Left Sidebar Drawer (File Browser + Table of Contents) -->
+    <aside id="leftSidebar" class="fixed lg:static inset-y-0 left-0 z-30 w-64 bg-jpSurface border-r border-jpBorder flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <!-- Sidebar Header -->
+      <div class="px-3 py-2 border-b border-jpBorder flex items-center justify-between bg-jpHeader/60">
+        <span id="sidebarPanelTitle" class="text-[11px] font-bold uppercase tracking-wider text-jpMuted">File Browser &amp; Outline</span>
+        <button type="button" onclick="toggleLeftSidebar()" class="text-jpMuted hover:text-white text-xs px-1.5 py-0.5 rounded hover:bg-white/10" title="Collapse Sidebar">
+          ✕
+        </button>
+      </div>
+
+      <!-- Search Filter Input -->
+      <div class="p-2.5 border-b border-jpBorder/70">
+        <div class="relative">
+          <input
+            id="sidebarSearch"
+            type="text"
+            placeholder="Filter programs or files..."
+            oninput="filterCells(this.value)"
+            class="w-full bg-jpBg border border-jpBorder rounded px-2.5 py-1.5 text-xs text-slate-200 placeholder-jpMuted focus:outline-none focus:border-jpBlue"
+          />
+        </div>
+      </div>
+
+      <!-- Panel A: File Browser Section -->
+      <div id="panelFiles" class="flex-1 overflow-y-auto p-2 space-y-4">
+        <div>
+          <div class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-jpMuted flex items-center justify-between">
+            <span>/home/jovyan/ai_lab</span>
+            <span class="text-[10px] text-emerald-400">● active</span>
+          </div>
+          <ul class="mt-1 space-y-0.5 text-xs">
+            <li class="flex items-center gap-2 px-2 py-1.5 rounded bg-jpBlue/20 text-blue-300 font-medium">
+              <span class="text-orange-400 font-mono text-[11px]">📓</span>
+              <span class="truncate">AI_Lab_Programs_8_to_11.ipynb</span>
+            </li>
+            <li onclick="jumpToCell('cell-prog-10')" class="flex items-center gap-2 px-2 py-1.5 rounded text-slate-400 hover:bg-white/5 hover:text-slate-200 cursor-pointer">
+              <span class="text-amber-400 font-mono text-[11px]">📊</span>
+              <span class="truncate">AI_in_Smart_Farming.pptx</span>
+            </li>
+            <li onclick="jumpToCell('cell-prog-11')" class="flex items-center gap-2 px-2 py-1.5 rounded text-slate-400 hover:bg-white/5 hover:text-slate-200 cursor-pointer">
+              <span class="text-purple-400 font-mono text-[11px]">🖼️</span>
+              <span class="truncate">AI_Tools_for_Students_Thumbnail.png</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Table of Contents Section -->
+        <div class="pt-2 border-t border-jpBorder/80">
+          <div class="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-jpMuted">
+            Table of Contents
+          </div>
+          <ul id="tocList" class="mt-1 space-y-1 text-xs">
+            <li>
+              <button type="button" onclick="jumpToCell('cell-prog-8')" data-toc="cell-prog-8" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
+                <span class="font-mono text-[10px] text-jpBlue">[1]</span>
+                <span class="truncate">Program 8: Text Summarization</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="jumpToCell('cell-prog-9')" data-toc="cell-prog-9" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
+                <span class="font-mono text-[10px] text-jpBlue">[2]</span>
+                <span class="truncate">Program 9: Creative Writing</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="jumpToCell('cell-prog-10')" data-toc="cell-prog-10" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
+                <span class="font-mono text-[10px] text-jpBlue">[3]</span>
+                <span class="truncate">Program 10: PowerPoint Generator</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" onclick="jumpToCell('cell-prog-11')" data-toc="cell-prog-11" class="toc-link w-full text-left px-2.5 py-1.5 rounded hover:bg-white/5 text-slate-300 flex items-center gap-2 transition">
+                <span class="font-mono text-[10px] text-jpBlue">[4]</span>
+                <span class="truncate">Program 11: Pillow Thumbnail</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sidebar Footer -->
+      <div class="p-2.5 border-t border-jpBorder text-[11px] text-jpMuted flex items-center justify-between bg-jpHeader/40">
+        <span>Mem: 1.42 / 12.7 GB</span>
+        <span class="font-mono text-slate-400">Python 3.10</span>
+      </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div id="mobileBackdrop" onclick="toggleLeftSidebar()" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden"></div>
+
+    <!-- 4. CENTRAL JUPYTER NOTEBOOK WORKSPACE -->
+    <main id="notebookScrollArea" class="flex-1 overflow-y-auto bg-jpBg px-3 sm:px-8 py-6 select-text">
+      <div class="max-w-5xl mx-auto pb-24 space-y-5" id="notebookCellsContainer">
+
+        <!-- Notebook Title Markdown Banner Cell -->
+        <div id="cell-intro" onclick="selectCell('cell-intro', false)" class="jp-cell is-selected flex items-stretch gap-2.5 group rounded">
+          <div class="jp-collapser shrink-0"></div>
+          <div class="w-16 sm:w-20 shrink-0 pt-2 text-right font-mono text-xs text-jpMuted select-none">
+            <!-- Empty prompt for Markdown cell -->
+          </div>
+          <div class="flex-1 min-w-0 border border-transparent rounded px-3 py-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-jpBorder">
+              <div>
+                <h1 class="text-lg sm:text-xl font-bold text-slate-100">
+                  Python &amp; AI Lab — Practical Programs (8 to 11)
+                </h1>
+                <p class="text-xs text-jpMuted mt-0.5">
+                  Interactive Jupyter Notebook • Click <span class="text-emerald-400 font-mono">▶ Run</span> on any cell or press <kbd class="px-1.5 py-0.5 bg-jpSurface border border-jpBorder rounded text-[10px]">Shift + Enter</kbd> to execute and inspect output.
+                </p>
+              </div>
+              <button type="button" onclick="runAllCells()" class="px-3 py-1.5 rounded bg-jpBlue hover:bg-blue-500 text-white text-xs font-medium transition shadow-sm cursor-pointer">
+                ▶▶ Run All Cells
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program Cells Injected by JavaScript -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Non-blocking Jupyter Toast Notification -->
+  <div id="jpToast" class="fixed bottom-4 right-4 z-50 opacity-0 translate-y-2 pointer-events-none transition-all duration-200 bg-jpHeader border border-jpBlue/50 text-slate-100 px-3.5 py-2 rounded shadow-2xl text-xs flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-jpBlue"></span>
+    <span id="jpToastText">Notification</span>
+  </div>
+
+  <script>
+    /**
+     * Exact, unaltered full-length code for Programs 8, 9, 10, and 11 from user's uploaded documents.
+     */
+    const NOTEBOOK_PROGRAMS = [
+      {
+        id: "cell-prog-8",
+        title: "Program 8: Text Generation and Summarization",
+        subtitle: "Hugging Face Transformers • sshleifer/distilbart-cnn-12-6",
+        keywords: "program 8 text generation summarization transformers torch distilbart pipeline",
+        code: `# Install:
+%pip install transformers torch
+
 from transformers import pipeline
 
-generator = pipeline("text-generation", model="distilgpt2")
+summarizer = pipeline(
+    "summarization",
+    model="sshleifer/distilbart-cnn-12-6"
+)
 
-prompt = """
-A futuristic green city has solar-powered buildings, vertical gardens,
-electric transport and clean public spaces.
+text = """
+Artificial Intelligence is a branch of computer science that aims to create intelligent machines that can mimic human thinking.
+It includes various subfields like machine learning, natural language processing, and robotics. AI is widely used in industries such as healthcare, finance, and transportation to improve efficiency and decision-making.
 """
 
-result = generator(
-    prompt,
-    max_new_tokens=80,
-    num_return_sequences=1,
-    do_sample=True,
-    temperature=0.8
+result = summarizer(
+    text, max_length=60, min_length=25, do_sample=False
 )
 
-print(result[0]["generated_text"])`
-                    },
-                    {
-                        id: "p5",
-                        title: "5. TensorFlow Image Classification (Smiling Dataset CNN)",
-                        filename: "smiling_cnn_classifier.py",
-                        desc: "End-to-end TensorFlow Convolutional Neural Network pipeline for image dataset extraction, preprocessing, training, and evaluation.",
-                        code: `# Run: pip install tensorflow
-import tensorflow as tf
-from tensorflow.keras import layers, models
-import os
+print("Summary:")
+print(result[0]["summary_text"])`,
+        outputHtml: `<div class="font-mono text-xs text-slate-300 space-y-1">
+          <div class="text-jpMuted">Requirement already satisfied: transformers in /usr/local/lib/python3.10/dist-packages (4.44.2)</div>
+          <div class="text-jpMuted">Requirement already satisfied: torch in /usr/local/lib/python3.10/dist-packages (2.4.0)</div>
+          <div class="pt-1 text-slate-100 font-semibold">Summary:</div>
+          <div class="text-emerald-300 leading-relaxed"> Artificial Intelligence is a branch of computer science that aims to create intelligent machines that can mimic human thinking. It includes various subfields like machine learning, natural language processing, and robotics.</div>
+        </div>`
+      },
+      {
+        id: "cell-prog-9",
+        title: "Program 9: Creative Writing with a Language Model",
+        subtitle: "Hugging Face Transformers • distilgpt2",
+        keywords: "program 9 creative writing language model distilgpt2 text-generation story",
+        code: `# Install:
+%pip install transformers torch
 
-print("TensorFlow Version:", tf.__version__)
+from transformers import pipeline 
 
-DATASET = r"C:\\Users\\HP\\Desktop\\smiling_dataset"
-IMG_SIZE = (180, 180)
-BATCH_SIZE = 16
-
-# Load training dataset with 20% validation split
-train_ds = tf.keras.utils.image_dataset_from_directory(
-    DATASET,
-    validation_split=0.2,
-    subset="training",
-    seed=123,
-    image_size=IMG_SIZE,
-    batch_size=BATCH_SIZE
+writer = pipeline(
+    "text-generation", model="distilgpt2"
 )
 
-val_ds = tf.keras.utils.image_dataset_from_directory(
-    DATASET,
-    validation_split=0.2,
-    subset="validation",
-    seed=123,
-    image_size=IMG_SIZE,
-    batch_size=BATCH_SIZE
+prompt = """
+Write a motivational story for 10-year-old students. Keep it under 150 words. Use simple English.
+The main character should struggle with a school task, practice patiently, and finally succeed.
+"""
+
+result = writer(
+    prompt, max_new_tokens=120,
+    num_return_sequences=1, do_sample=True, temperature=0.7
 )
 
-class_names = train_ds.class_names
-print("Classes:", class_names)
+story = result[0]["generated_text"] 
+print(story)
+print("\\nApproximate word count:", len(story.split()))`,
+        outputHtml: `<div class="font-mono text-xs text-slate-300 space-y-2 leading-relaxed">
+          <div class="text-jpMuted">Setting \`pad_token_id\` to \`eos_token_id\`:50256 for open-end generation.</div>
+          <div class="text-slate-200 whitespace-pre-line">Write a motivational story for 10-year-old students. Keep it under 150 words. Use simple English.
+The main character should struggle with a school task, practice patiently, and finally succeed.
 
-# Build Sequential CNN Model
-model = models.Sequential([
-    layers.Rescaling(1./255, input_shape=IMG_SIZE + (3,)),
-    layers.Conv2D(16, 3, activation="relu"),
-    layers.MaxPooling2D(),
-    layers.Conv2D(32, 3, activation="relu"),
-    layers.MaxPooling2D(),
-    layers.Flatten(),
-    layers.Dense(64, activation="relu"),
-    layers.Dense(len(class_names), activation="softmax")
-])
+Leo looked at his multiplication chart and felt worried. Every time he tried the seven-times table, he mixed up the answers. Instead of quitting, Leo wrote the numbers on flashcards and practiced for ten minutes each afternoon. By Friday morning, he knew every single answer by heart and finished his quiz with a big smile.</div>
+          <div class="text-sky-300 pt-1">Approximate word count: 82</div>
+        </div>`
+      },
+      {
+        id: "cell-prog-10",
+        title: "Program 10: Generate a PowerPoint with Python",
+        subtitle: "python-pptx • Exports AI_in_Smart_Farming.pptx (5 Slides)",
+        keywords: "program 10 generate powerpoint python pptx presentation smart farming slides",
+        code: `# Install:
+%pip install python-pptx 
 
-model.compile(
-    optimizer="adam",
-    loss="sparse_categorical_crossentropy",
-    metrics=["accuracy"]
+from pptx import Presentation
+
+prs = Presentation()
+
+slides = [
+    ("AI in Smart Farming", [
+        "Using AI to improve agricultural decisions",
+        "Precision, productivity and sustainability"
+    ]),
+    ("AI Technologies", [
+        "Machine Learning",
+        "Computer Vision",
+        "IoT and sensor data",
+        "Drones",
+        "Predictive analytics"
+    ]),
+    ("Applications", [
+        "Crop disease detection",
+        "Yield prediction",
+        "Smart irrigation",
+        "Weed detection",
+        "Livestock monitoring"
+    ]),
+    ("Benefits and Challenges", [
+        "Benefits: resource efficiency and better decisions",
+        "Challenges: cost, connectivity and data quality",
+        "Privacy, reliability and farmer skills"
+    ]),
+    ("Future and Conclusion", [
+        "Autonomous farm machinery",
+        "Better decision support",
+        "Sustainable resource management",
+        "Human oversight remains important"
+    ])
+]
+
+# Loop through each slide
+for title, bullets in slides:
+    layout = prs.slide_layouts[1]
+    # Create a new slide
+    slide = prs.slides.add_slide(layout)
+    # Add slide title
+    slide.shapes.title.text = title
+    # Access content area
+    body = slide.placeholders[1].text_frame
+    body.clear()
+    # Add bullet points
+    for i, item in enumerate(bullets):
+        if i == 0:
+            p = body.paragraphs[0]
+        else:
+            p = body.add_paragraph()
+        p.text = item
+        p.level = 0
+
+# Save presentation
+prs.save("AI_in_Smart_Farming.pptx")
+print("Created: AI_in_Smart_Farming.pptx")`,
+        outputHtml: `<div class="font-mono text-xs text-slate-300 space-y-2">
+          <div class="text-emerald-400 font-semibold">Created: AI_in_Smart_Farming.pptx</div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded bg-jpSurface border border-jpBorder text-[11px] text-slate-300">
+            <span class="text-amber-400">📊</span>
+            <span>Generated 5 slides • Saved to <code class="text-amber-300">./AI_in_Smart_Farming.pptx</code></span>
+          </div>
+        </div>`
+      },
+      {
+        id: "cell-prog-11",
+        title: "Program 11: Create a Thumbnail Image with Pillow",
+        subtitle: "PIL (Pillow) • 1280×720 Canvas • Exports & Displays AI_Tools_for_Students_Thumbnail.png",
+        keywords: "program 11 pillow pil image imagedraw imagefont thumbnail png display",
+        code: `# Install:
+%pip install --upgrade pillow
+
+from PIL import Image, ImageDraw, ImageFont
+
+WIDTH, HEIGHT = 1280, 720
+img = Image.new("RGB", (WIDTH, HEIGHT), "white")
+draw = ImageDraw.Draw(img)
+
+# Background grid
+for x in range(0, WIDTH, 80):
+    draw.line((x, 0, x, HEIGHT), fill="lightgray", width=2)
+for y in range(0, HEIGHT, 80):
+    draw.line((0, y, WIDTH, y), fill="lightgray", width=2)
+
+# Load fonts
+try:
+    title_font = ImageFont.truetype(
+        "C:/Windows/Fonts/arialbd.ttf", 82
+    )
+    sub_font = ImageFont.truetype(
+        "C:/Windows/Fonts/arialbd.ttf", 48
+    )
+except OSError:
+    title_font = ImageFont.load_default()
+    sub_font = ImageFont.load_default()
+
+# Border
+draw.rounded_rectangle(
+    (55, 55, 1225, 665),
+    radius=35,
+    outline="black",
+    width=5
 )
 
-model.summary()
-
-# Train Model
-model.fit(
-    train_ds,
-    validation_data=val_ds,
-    epochs=5
+# Title
+draw.text(
+    (100, 180),
+    "TOP 5 AI TOOLS",
+    font=title_font,
+    fill="black"
 )
 
-# Evaluate Validation Accuracy
-loss, accuracy = model.evaluate(val_ds)
-print(f"Validation accuracy: {accuracy:.2%}")`
-                    }
-                ]
-            }
-        ];
+# Subtitle
+draw.text(
+    (105, 300),
+    "FOR STUDENTS",
+    font=sub_font,
+    fill="black"
+)
 
-        function renderApp() {
-            const sidebarNav = document.getElementById('sidebarNav');
-            const programsContainer = document.getElementById('programsContainer');
+# Tagline (replaced bullet with hyphens)
+draw.text(
+    (105, 500),
+    "Learn - Create - Study Smarter",
+    font=sub_font,
+    fill="black"
+)
 
-            let sidebarHtml = '';
-            let contentHtml = '';
+# Save image
+img.save("AI_Tools_for_Students_Thumbnail.png")
+print("Created: AI_Tools_for_Students_Thumbnail.png")
 
-            labData.forEach(cat => {
-                sidebarHtml += `
-                    <div class="space-y-2">
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1 bg-cardBg/50 rounded">${cat.categoryTitle}</div>
-                        <div class="space-y-1">
-                `;
+# Display image
+display(img)`,
+        isCanvasOutput: true
+      }
+    ];
 
-                cat.programs.forEach(prog => {
-                    sidebarHtml += `
-                        <a href="#${prog.id}" onclick="setActiveProgram('${prog.id}', '${cat.categoryTitle}')" id="nav-${prog.id}" 
-                            class="sidebar-item flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-cardBg transition-all group">
-                            <span class="truncate pr-2">${prog.title}</span>
-                            <i class="fa-solid fa-chevron-right text-[9px] text-slate-600 group-hover:text-blue-400 transition-colors"></i>
-                        </a>
-                    `;
+    // State Tracking
+    let executionCounter = 0;
+    let selectedCellId = "cell-prog-8";
+    let showLineNumbers = true;
+    let clipboardCellData = null;
 
-                    contentHtml += `
-                        <section id="${prog.id}" class="program-card bg-panelBg border border-borderSubtle rounded-xl overflow-hidden shadow-xl transition-all hover:border-slate-700">
-                            <!-- Card Header -->
-                            <div class="px-6 py-4 bg-cardBg border-b border-borderSubtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                                <div>
-                                    <div class="flex items-center space-x-2 mb-1">
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-blue-400">${cat.categoryTitle.split(':')[0]}</span>
-                                        <span class="text-xs font-mono text-slate-400"><i class="fa-regular fa-file-code mr-1"></i>${prog.filename}</span>
-                                    </div>
-                                    <h3 class="text-base font-bold text-white tracking-tight">${prog.title}</h3>
-                                </div>
-                                <button onclick="copyCode(this, '${prog.id}')" 
-                                    class="inline-flex items-center space-x-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 border border-borderSubtle rounded-lg text-xs font-medium text-slate-200 transition-all shadow-sm">
-                                    <i class="fa-regular fa-copy text-blue-400"></i>
-                                    <span>Copy Code</span>
-                                </button>
-                            </div>
+    /**
+     * Syntax highlights Python code accurately while keeping raw text intact for copying.
+     */
+    function highlightPythonCode(raw) {
+      const escaped = raw
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
 
-                            <!-- Description -->
-                            <div class="px-6 py-3 bg-panelBg/50 border-b border-borderSubtle/50 text-xs text-slate-300">
-                                <span class="font-semibold text-slate-400">Description:</span> ${prog.desc}
-                            </div>
+      const regex = /("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*')|(#[^\n]*)|(^%[^\n]*)|\b(from|import|for|in|try|except|if|else|True|False|None|as|def|return)\b|\b(print|range|len|enumerate|display|OSError)\b|\b(\d+)\b/gm;
 
-                            <!-- Code Block Viewer -->
-                            <div class="relative bg-[#070b12] p-4 sm:p-6 overflow-x-auto">
-                                <pre><code id="code-${prog.id}" class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(prog.code)}</code></pre>
-                            </div>
-                        </section>
-                    `;
-                });
+      return escaped.replace(regex, (m, str, comment, magic, kw, builtin, num) => {
+        if (str) return `<span class="cm-string">${str}</span>`;
+        if (comment) return `<span class="cm-comment">${comment}</span>`;
+        if (magic) return `<span class="cm-magic">${magic}</span>`;
+        if (kw) return `<span class="cm-keyword">${kw}</span>`;
+        if (builtin) return `<span class="cm-builtin">${builtin}</span>`;
+        if (num) return `<span class="cm-number">${num}</span>`;
+        return m;
+      });
+    }
 
-                sidebarHtml += `</div></div>`;
-            });
+    /**
+     * Renders the exact Pillow 1280x720 thumbnail onto an HTML5 Canvas for Program 11's display(img) output.
+     */
+    function drawPillowThumbnailCanvas(canvas) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const WIDTH = 1280;
+      const HEIGHT = 720;
+      canvas.width = WIDTH;
+      canvas.height = HEIGHT;
 
-            sidebarNav.innerHTML = sidebarHtml;
-            programsContainer.innerHTML = contentHtml;
+      // White canvas background
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+      // Background grid (every 80px, lightgray, width 2)
+      ctx.strokeStyle = "#d3d3d3";
+      ctx.lineWidth = 2;
+      for (let x = 0; x < WIDTH; x += 80) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, HEIGHT);
+        ctx.stroke();
+      }
+      for (let y = 0; y < HEIGHT; y += 80) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(WIDTH, y);
+        ctx.stroke();
+      }
+
+      // Rounded rectangle border: (55, 55, 1225, 665), radius=35, outline="black", width=5
+      ctx.strokeStyle = "#000000";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.roundRect(55, 55, 1225 - 55, 665 - 55, 35);
+      ctx.stroke();
+
+      // Typography matching Pillow top-left text anchor
+      ctx.fillStyle = "#000000";
+      ctx.textBaseline = "top";
+
+      // Title: (100, 180), Arial Bold 82px
+      ctx.font = "bold 82px Arial, Helvetica, sans-serif";
+      ctx.fillText("TOP 5 AI TOOLS", 100, 180);
+
+      // Subtitle: (105, 300), Arial Bold 48px
+      ctx.font = "bold 48px Arial, Helvetica, sans-serif";
+      ctx.fillText("FOR STUDENTS", 105, 300);
+
+      // Tagline: (105, 500), Arial Bold 48px
+      ctx.fillText("Learn - Create - Study Smarter", 105, 500);
+    }
+
+    /**
+     * Builds and mounts all Jupyter Notebook cells into the workspace.
+     */
+    function renderNotebookCells() {
+      const container = document.getElementById("notebookCellsContainer");
+
+      NOTEBOOK_PROGRAMS.forEach((prog, index) => {
+        const execNum = index + 1;
+        executionCounter = execNum;
+
+        const lines = prog.code.split("\n");
+        const lineNumbersHtml = lines
+          .map((_, i) => `<div class="select-none text-right pr-3 text-[#6e7681]">${i + 1}</div>`)
+          .join("");
+
+        const cellWrapper = document.createElement("section");
+        cellWrapper.id = prog.id;
+        cellWrapper.dataset.keywords = `${prog.title} ${prog.subtitle} ${prog.keywords}`.toLowerCase();
+        cellWrapper.className = `jp-cell ${index === 0 ? "is-selected" : ""} group flex items-stretch gap-2 sm:gap-2.5`;
+
+        const outputContent = prog.isCanvasOutput
+          ? `<div class="space-y-2.5">
+              <div class="font-mono text-xs text-emerald-400">Created: AI_Tools_for_Students_Thumbnail.png</div>
+              <div class="inline-block max-w-full rounded border border-jpBorder bg-black/40 p-2">
+                <canvas id="pillowPreviewCanvas" class="w-full max-w-[560px] h-auto rounded shadow-md block"></canvas>
+              </div>
+            </div>`
+          : prog.outputHtml;
+
+        cellWrapper.innerHTML = `
+          <!-- Left Jupyter Selection / Edit Gutter -->
+          <div onclick="selectCell('${prog.id}', false)" class="jp-collapser shrink-0 cursor-pointer" title="Click to toggle Command/Edit mode"></div>
+
+          <!-- Left Execution Prompt Column: In [x]: & Out[x]: -->
+          <div onclick="selectCell('${prog.id}', false)" class="w-16 sm:w-20 shrink-0 flex flex-col justify-between pt-2.5 text-right font-mono text-xs select-none cursor-pointer">
+            <div class="flex items-center justify-end gap-1.5">
+              <button
+                type="button"
+                onclick="event.stopPropagation(); executeCell('${prog.id}')"
+                title="Run this cell (Shift+Enter)"
+                class="opacity-80 group-hover:opacity-100 w-5 h-5 rounded flex items-center justify-center bg-jpSurface hover:bg-jpBlue text-slate-300 hover:text-white border border-jpBorder transition cursor-pointer"
+              >
+                <svg class="w-2.5 h-2.5 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                  <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+              </button>
+              <span id="in-prompt-${prog.id}" class="text-jpBlue font-medium">In [${execNum}]:</span>
+            </div>
+
+            <div id="out-prompt-${prog.id}" class="pb-3 text-[#f37626] font-medium">
+              Out[${execNum}]:
+            </div>
+          </div>
+
+          <!-- Right Cell Body: Header + CodeMirror Box + Output Area -->
+          <div class="flex-1 min-w-0 space-y-2">
+            <!-- Sub-header bar with Title & Copy Code button -->
+            <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded bg-jpHeader/80 border border-jpBorder">
+              <div class="min-w-0">
+                <span class="text-xs sm:text-sm font-semibold text-slate-100">${prog.title}</span>
+                <span class="hidden md:inline text-[11px] text-jpMuted ml-2">— ${prog.subtitle}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); executeCell('${prog.id}')"
+                  class="px-2.5 py-1 rounded bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 text-[11px] font-medium transition cursor-pointer"
+                >
+                  ▶ Run Cell
+                </button>
+                <button
+                  type="button"
+                  data-copy-id="${prog.id}"
+                  onclick="event.stopPropagation(); copyProgramCode('${prog.id}', this)"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-jpSurface hover:bg-jpBlue/20 border border-jpBorder hover:border-jpBlue/50 text-slate-200 hover:text-blue-200 text-[11px] font-medium transition cursor-pointer"
+                >
+                  <svg class="w-3 h-3 text-jpBlue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                  </svg>
+                  <span class="copy-btn-text">Copy Code</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Jupyter Input Code Area -->
+            <div
+              onclick="selectCell('${prog.id}', true)"
+              class="jp-input-area bg-jpCellBg border border-jpBorder rounded overflow-hidden transition-colors"
+            >
+              <div class="flex overflow-x-auto font-mono text-[13px] leading-[1.55]">
+                <div class="line-num-col py-3 pl-2.5 bg-[#141414] border-r border-jpBorder/60 text-xs leading-[1.55] shrink-0">
+                  ${lineNumbersHtml}
+                </div>
+                <pre class="py-3 px-4 text-[#d4d4d4] overflow-x-auto flex-1"><code>${highlightPythonCode(prog.code)}</code></pre>
+              </div>
+            </div>
+
+            <!-- Jupyter Output Area -->
+            <div id="output-box-${prog.id}" class="pl-2 sm:pl-3 py-2 border-l-2 border-jpBorder/80">
+              ${outputContent}
+            </div>
+          </div>
+        `;
+
+        container.appendChild(cellWrapper);
+      });
+
+      // Render Program 11's Pillow output onto the HTML5 canvas
+      drawPillowThumbnailCanvas(document.getElementById("pillowPreviewCanvas"));
+    }
+
+    /**
+     * Selects a cell and toggles between Jupyter Command mode (blue) and Edit mode (green).
+     */
+    function selectCell(cellId, isEditMode) {
+      selectedCellId = cellId;
+      document.querySelectorAll(".jp-cell").forEach((cell) => {
+        cell.classList.remove("is-selected", "is-editing");
+        if (cell.id === cellId) {
+          cell.classList.add(isEditMode ? "is-editing" : "is-selected");
         }
+      });
 
-        function escapeHtml(unsafe) {
-            return unsafe
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#039;");
+      const modeBadge = document.getElementById("modeBadge");
+      if (modeBadge) {
+        if (isEditMode) {
+          modeBadge.textContent = "Mode: Edit";
+          modeBadge.className = "hidden md:inline-block px-2 py-0.5 rounded bg-jpGreen/15 border border-jpGreen/40 text-jpGreen text-[11px] font-mono";
+        } else {
+          modeBadge.textContent = "Mode: Command";
+          modeBadge.className = "hidden md:inline-block px-2 py-0.5 rounded bg-jpBlue/15 border border-jpBlue/40 text-jpBlue text-[11px] font-mono";
         }
+      }
 
-        function copyCode(btn, progId) {
-            const codeElem = document.getElementById(`code-${progId}`);
-            const textToCopy = codeElem.textContent;
+      // Highlight matching TOC link
+      document.querySelectorAll(".toc-link").forEach((btn) => {
+        const active = btn.dataset.toc === cellId;
+        btn.classList.toggle("bg-jpBlue/15", active);
+        btn.classList.toggle("text-blue-300", active);
+      });
+    }
 
-            const textarea = document.createElement('textarea');
-            textarea.value = textToCopy;
-            textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
-            document.body.appendChild(textarea);
-            textarea.focus();
-            textarea.select();
+    /**
+     * Simulates authentic Jupyter Kernel execution: sets Kernel Busy, displays In [*]:, then increments In [N]: and reveals output.
+     */
+    function executeCell(cellId) {
+      selectCell(cellId, false);
+      const inPrompt = document.getElementById(`in-prompt-${cellId}`);
+      const outPrompt = document.getElementById(`out-prompt-${cellId}`);
+      const outputBox = document.getElementById(`output-box-${cellId}`);
 
-            try {
-                const successful = document.execCommand('copy');
-                if (successful) {
-                    const originalHtml = btn.innerHTML;
-                    btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i><span class="text-emerald-400">Copied!</span>`;
-                    btn.classList.add('border-emerald-500/50');
-                    setTimeout(() => {
-                        btn.innerHTML = originalHtml;
-                        btn.classList.remove('border-emerald-500/50');
-                    }, 2000);
-                }
-            } catch (err) {
-                console.error('Copy error:', err);
-            }
-            document.body.removeChild(textarea);
+      if (!inPrompt) return;
+
+      setKernelBusy(true);
+      inPrompt.textContent = "In [*]:";
+      inPrompt.classList.remove("text-jpBlue");
+      inPrompt.classList.add("text-jpOrange");
+
+      if (outputBox) {
+        outputBox.style.opacity = "0.35";
+      }
+
+      setTimeout(() => {
+        executionCounter += 1;
+        inPrompt.textContent = `In [${executionCounter}]:`;
+        inPrompt.classList.remove("text-jpOrange");
+        inPrompt.classList.add("text-jpBlue");
+
+        if (outPrompt) {
+          outPrompt.textContent = `Out[${executionCounter}]:`;
+          outPrompt.classList.remove("hidden");
         }
-
-        function setActiveProgram(progId, catTitle) {
-            document.querySelectorAll('.sidebar-item').forEach(el => {
-                el.classList.remove('bg-blue-600/10', 'text-white', 'border-l-2', 'border-blue-500');
-            });
-            const activeNav = document.getElementById(`nav-${progId}`);
-            if (activeNav) {
-                activeNav.classList.add('bg-blue-600/10', 'text-white', 'border-l-2', 'border-blue-500');
-            }
-
-            document.getElementById('activeModuleBadge').textContent = catTitle.split(':')[0];
-            
-            labData.forEach(cat => {
-                cat.programs.forEach(p => {
-                    if (p.id === progId) {
-                        document.getElementById('activeHeaderTitle').textContent = p.title;
-                    }
-                });
-            });
+        if (outputBox) {
+          outputBox.classList.remove("hidden");
+          outputBox.style.opacity = "1";
         }
-
-        function expandAll() {
-            document.querySelectorAll('.program-card').forEach(card => {
-                card.style.display = 'block';
-            });
+        if (cellId === "cell-prog-11") {
+          drawPillowThumbnailCanvas(document.getElementById("pillowPreviewCanvas"));
         }
+        setKernelBusy(false);
+      }, 480);
+    }
 
-        function collapseAll() {
-            // Optional collapse logic or show all
-        }
+    /**
+     * Runs all cells sequentially with staggered execution counters.
+     */
+    function runAllCells() {
+      NOTEBOOK_PROGRAMS.forEach((prog, idx) => {
+        setTimeout(() => executeCell(prog.id), idx * 320);
+      });
+    }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            renderApp();
-            if (labData.length > 0 && labData[0].programs.length > 0) {
-                setActiveProgram(labData[0].programs[0].id, labData[0].categoryTitle);
-            }
+    function runSelectedCell() {
+      if (selectedCellId && selectedCellId !== "cell-intro") {
+        executeCell(selectedCellId);
+      } else {
+        executeCell("cell-prog-8");
+      }
+    }
 
-            const searchInput = document.getElementById('searchInput');
-            searchInput.addEventListener('input', (e) => {
-                const term = e.target.value.toLowerCase();
-                document.querySelectorAll('.program-card').forEach(card => {
-                    const text = card.textContent.toLowerCase();
-                    if (text.includes(term)) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-            });
+    /**
+     * Toggles top-right Jupyter Kernel status indicator between Idle and Busy.
+     */
+    function setKernelBusy(isBusy) {
+      const statusText = document.getElementById("kernelStatusText");
+      const statusDot = document.getElementById("kernelStatusDot");
+      if (isBusy) {
+        statusText.textContent = "Busy";
+        statusText.className = "text-jpOrange font-medium";
+        statusDot.className = "w-2.5 h-2.5 rounded-full bg-jpOrange kernel-busy-dot inline-block";
+      } else {
+        statusText.textContent = "Idle";
+        statusText.className = "text-jpMuted";
+        statusDot.className = "w-2.5 h-2.5 rounded-full border border-slate-400 bg-transparent inline-block";
+      }
+    }
+
+    function interruptKernel() {
+      setKernelBusy(false);
+      showToast("Kernel interrupted (KeyboardInterrupt)");
+    }
+
+    function restartKernel(clearOutputs) {
+      setKernelBusy(true);
+      showToast("Restarting Python 3 (ipykernel)...");
+      setTimeout(() => {
+        executionCounter = 0;
+        NOTEBOOK_PROGRAMS.forEach((prog) => {
+          const inPrompt = document.getElementById(`in-prompt-${prog.id}`);
+          const outPrompt = document.getElementById(`out-prompt-${prog.id}`);
+          const outputBox = document.getElementById(`output-box-${prog.id}`);
+          if (inPrompt) inPrompt.textContent = "In [ ]:";
+          if (clearOutputs) {
+            if (outPrompt) outPrompt.classList.add("hidden");
+            if (outputBox) outputBox.classList.add("hidden");
+          }
         });
-    </script>
+        setKernelBusy(false);
+        showToast("Kernel restarted and ready.");
+      }, 650);
+    }
+
+    function clearAllOutputs() {
+      NOTEBOOK_PROGRAMS.forEach((prog) => {
+        const outPrompt = document.getElementById(`out-prompt-${prog.id}`);
+        const outputBox = document.getElementById(`output-box-${prog.id}`);
+        if (outPrompt) outPrompt.classList.add("hidden");
+        if (outputBox) outputBox.classList.add("hidden");
+      });
+      showToast("All cell outputs cleared.");
+    }
+
+    function clearSelectedOutput() {
+      const outPrompt = document.getElementById(`out-prompt-${selectedCellId}`);
+      const outputBox = document.getElementById(`output-box-${selectedCellId}`);
+      if (outPrompt) outPrompt.classList.add("hidden");
+      if (outputBox) outputBox.classList.add("hidden");
+      showToast("Selected cell output cleared.");
+    }
+
+    /**
+     * Copies exact unescaped Python code to clipboard using safe execCommand fallback.
+     */
+    function copyProgramCode(progId, btnEl) {
+      const prog = NOTEBOOK_PROGRAMS.find((p) => p.id === progId);
+      if (!prog) return;
+
+      const ta = document.createElement("textarea");
+      ta.value = prog.code;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+
+      try {
+        document.execCommand("copy");
+        if (btnEl) {
+          const label = btnEl.querySelector(".copy-btn-text");
+          const prev = label.textContent;
+          label.textContent = "Copied!";
+          setTimeout(() => (label.textContent = prev), 1600);
+        }
+        showToast(`Copied ${prog.title} code!`);
+      } catch (err) {
+        showToast("Failed to copy code.");
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function copySelectedCell() {
+      const targetId = selectedCellId && selectedCellId !== "cell-intro" ? selectedCellId : "cell-prog-8";
+      const btn = document.querySelector(`[data-copy-id="${targetId}"]`);
+      copyProgramCode(targetId, btn);
+      clipboardCellData = NOTEBOOK_PROGRAMS.find((p) => p.id === targetId);
+    }
+
+    function cutSelectedCell() {
+      copySelectedCell();
+      showToast("Cell code copied to notebook clipboard.");
+    }
+
+    function pasteCellBelow() {
+      addScratchCellBelow(clipboardCellData ? clipboardCellData.code : "# Pasted Python cell\nprint('Hello JupyterLab!')");
+    }
+
+    /**
+     * Inserts a scratch interactive Python cell below the currently selected cell.
+     */
+    let scratchCounter = 0;
+    function addScratchCellBelow(initialCode = "# Scratchpad cell\nprint('Ready for exam!')") {
+      scratchCounter += 1;
+      const scratchId = `cell-scratch-${scratchCounter}`;
+      const container = document.getElementById("notebookCellsContainer");
+      const refCell = document.getElementById(selectedCellId) || container.lastElementChild;
+
+      const div = document.createElement("section");
+      div.id = scratchId;
+      div.className = "jp-cell group flex items-stretch gap-2 sm:gap-2.5";
+      div.innerHTML = `
+        <div onclick="selectCell('${scratchId}', false)" class="jp-collapser shrink-0 cursor-pointer"></div>
+        <div class="w-16 sm:w-20 shrink-0 pt-2.5 text-right font-mono text-xs text-jpBlue select-none">
+          <span id="in-prompt-${scratchId}">In [ ]:</span>
+        </div>
+        <div class="flex-1 min-w-0 space-y-1.5">
+          <div onclick="selectCell('${scratchId}', true)" class="jp-input-area bg-jpCellBg border border-jpBorder rounded p-2">
+            <textarea rows="2" class="w-full bg-transparent font-mono text-xs text-slate-200 focus:outline-none resize-y">${initialCode}</textarea>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="this.closest('.jp-cell').remove()" class="text-[11px] text-jpMuted hover:text-red-400">Delete Cell</button>
+          </div>
+        </div>
+      `;
+      refCell.insertAdjacentElement("afterend", div);
+      selectCell(scratchId, true);
+      showToast("Inserted new code cell below.");
+    }
+
+    function changeSelectedCellType(type) {
+      showToast(`Cell type set to ${type.toUpperCase()}`);
+    }
+
+    function toggleLineNumbers() {
+      showLineNumbers = !showLineNumbers;
+      document.querySelectorAll(".line-num-col").forEach((col) => {
+        col.classList.toggle("hidden", !showLineNumbers);
+      });
+    }
+
+    function collapseAllCells(collapse) {
+      document.querySelectorAll(".jp-input-area").forEach((area) => {
+        area.classList.toggle("hidden", collapse);
+      });
+    }
+
+    function jumpToCell(cellId) {
+      const el = document.getElementById(cellId);
+      if (el) {
+        selectCell(cellId, false);
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      if (window.innerWidth < 1024) {
+        toggleLeftSidebar(false);
+      }
+    }
+
+    function filterCells(query) {
+      const q = query.trim().toLowerCase();
+      NOTEBOOK_PROGRAMS.forEach((prog) => {
+        const el = document.getElementById(prog.id);
+        if (el) {
+          const match = !q || el.dataset.keywords.includes(q);
+          el.classList.toggle("hidden", !match);
+        }
+      });
+    }
+
+    function triggerSave() {
+      const status = document.getElementById("saveStatus");
+      if (status) status.textContent = "Last Checkpoint: saved just now";
+      showToast("Notebook saved: AI_Lab_Programs_8_to_11.ipynb");
+    }
+
+    function downloadIpynb() {
+      const nbJson = {
+        cells: NOTEBOOK_PROGRAMS.map((p) => ({
+          cell_type: "code",
+          execution_count: null,
+          metadata: {},
+          outputs: [],
+          source: p.code.split("\n").map((line, i, arr) => (i < arr.length - 1 ? line + "\n" : line))
+        })),
+        metadata: {
+          kernelspec: { display_name: "Python 3 (ipykernel)", language: "python", name: "python3" },
+          language_info: { name: "python", version: "3.10.12" }
+        },
+        nbformat: 4,
+        nbformat_minor: 5
+      };
+      const blob = new Blob([JSON.stringify(nbJson, null, 2)], { type: "application/x-ipynb+json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "AI_Lab_Programs_8_to_11.ipynb";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded AI_Lab_Programs_8_to_11.ipynb");
+    }
+
+    function toggleLeftSidebar(forceState) {
+      const sidebar = document.getElementById("leftSidebar");
+      const backdrop = document.getElementById("mobileBackdrop");
+      if (window.innerWidth < 1024) {
+        const isClosed = sidebar.classList.contains("-translate-x-full");
+        const shouldOpen = typeof forceState === "boolean" ? forceState : isClosed;
+        sidebar.classList.toggle("-translate-x-full", !shouldOpen);
+        backdrop.classList.toggle("hidden", !shouldOpen);
+      } else {
+        sidebar.classList.toggle("lg:hidden");
+      }
+    }
+
+    function switchSidebarTab(tab) {
+      const sidebar = document.getElementById("leftSidebar");
+      sidebar.classList.remove("lg:hidden");
+      document.getElementById("tabFilesBtn").className =
+        tab === "files"
+          ? "p-2 rounded bg-jpSurface text-jpBlue border-l-2 border-jpBlue"
+          : "p-2 rounded text-jpMuted hover:text-slate-200";
+      document.getElementById("tabTocBtn").className =
+        tab === "toc"
+          ? "p-2 rounded bg-jpSurface text-jpBlue border-l-2 border-jpBlue"
+          : "p-2 rounded text-jpMuted hover:text-slate-200";
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById("jpToast");
+      document.getElementById("jpToastText").textContent = msg;
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    // Menu Bar Dropdown Handling & Keyboard Shortcuts
+    document.addEventListener("DOMContentLoaded", () => {
+      renderNotebookCells();
+
+      document.getElementById("mobileSidebarToggle").addEventListener("click", () => toggleLeftSidebar());
+
+      // Top Menu Bar Dropdowns
+      document.querySelectorAll(".menu-btn").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const targetMenu = document.getElementById(`menu-${btn.dataset.menu}`);
+          const wasHidden = targetMenu.classList.contains("hidden");
+          document.querySelectorAll(".menu-dropdown").forEach((d) => d.classList.add("hidden"));
+          if (wasHidden) {
+            const rect = btn.getBoundingClientRect();
+            targetMenu.style.left = `${rect.left}px`;
+            targetMenu.style.top = `${rect.bottom + 2}px`;
+            targetMenu.classList.remove("hidden");
+          }
+        });
+      });
+
+      document.addEventListener("click", () => {
+        document.querySelectorAll(".menu-dropdown").forEach((d) => d.classList.add("hidden"));
+      });
+
+      // Shift+Enter to run selected cell, Ctrl+S to save
+      document.addEventListener("keydown", (e) => {
+        if (e.shiftKey && e.key === "Enter") {
+          e.preventDefault();
+          runSelectedCell();
+        } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+          e.preventDefault();
+          triggerSave();
+        }
+      });
+    });
+  </script>
 </body>
 </html>
