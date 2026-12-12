@@ -1,655 +1,697 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OOP Java - Module 1 & 2 Program Repository</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Java_Lab_Programs.ipynb - Jupyter Notebook</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#090d16',
-                        panelBg: '#111827',
-                        cardBg: '#1a2234',
-                        borderSubtle: '#26334d',
-                        accentBlue: '#3b82f6',
-                        accentGlow: '#60a5fa'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['Fira Code', 'JetBrains Mono', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Inter Font & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Jupyter Toolbar Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- PrismJS for clean Java & Markup Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
     <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f3f4f6;
+            color: #212121;
+            scroll-behavior: smooth;
+        }
+        code, pre, .font-mono-code {
+            font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace !important;
+        }
+        /* Jupyter Classic / Lab Custom Accents */
+        .jp-cell {
+            position: relative;
+            border-left: 5px solid transparent;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .jp-cell.active-cell {
+            border-left-color: #2196F3;
+        }
+        .jp-cell:hover:not(.active-cell) {
+            border-left-color: #bbdefb;
+        }
+        .jp-input-area {
+            background-color: #f7f7f7;
+            border: 1px solid #cfcfcf;
+            border-radius: 4px;
+        }
+        .jp-cell.active-cell .jp-input-area {
+            border-color: #64b5f6;
+            box-shadow: 0 0 0 1px rgba(33, 150, 243, 0.15);
+        }
+        .jp-prompt-in {
+            color: #303F9F;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            user-select: none;
+        }
+        .jp-prompt-out {
+            color: #D84315;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            user-select: none;
+        }
+        /* Override Prism background so it sits seamlessly in Jupyter code cells */
+        pre[class*="language-"] {
+            background: transparent !important;
+            margin: 0 !important;
+            padding: 12px 14px !important;
+            font-size: 13.5px !important;
+            line-height: 1.55 !important;
+            overflow-x: auto;
+            text-shadow: none !important;
+        }
+        code[class*="language-"] {
+            text-shadow: none !important;
+            font-size: 13.5px !important;
+        }
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
+            width: 8px;
+            height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #090d16;
+            background: #f1f1f1;
         }
         ::-webkit-scrollbar-thumb {
-            background: #26334d;
-            border-radius: 3px;
+            background: #c1c1c1;
+            border-radius: 4px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #3b82f6;
+            background: #a1a1a1;
         }
-        body, html {
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
-            font-family: 'Inter', sans-serif;
-            background-color: #090d16;
-            color: #f3f4f6;
-        }
-        pre code {
-            font-family: 'Fira Code', monospace;
+        /* Print view helper */
+        @media print {
+            #top-header, #toc-sidebar, .no-print {
+                display: none !important;
+            }
+            #notebook-wrapper {
+                margin: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            #notebook-paper {
+                box-shadow: none !important;
+                border: none !important;
+            }
         }
     </style>
-<style data-bard-injected="true">
-@media screen {
-    html {
-        background-color: #ffffff;
-    }
-    body {
-        padding: 8px 0 24px 0;
-    }
-}
-@media screen and (prefers-color-scheme: dark) {
-    html {
-        background-color: #1f1f1f;
-    }
-}
-@media screen and (max-width: 600px) {
-    body {
-        padding: 4px 0 16px 0;
-        margin: 0 auto;
-    }
-}
-</style></head>
-<body class="bg-darkBg h-screen text-slate-100 flex flex-col antialiased selection:bg-blue-500 selection:text-white">
+</head>
+<body class="min-h-screen flex flex-col">
 
-    <div class="flex flex-col lg:flex-row h-full w-full overflow-hidden">
-        
-        <!-- Sidebar Navigation (Fixed height with independent inner scroll) -->
-        <aside class="w-full lg:w-80 bg-panelBg border-r border-borderSubtle flex flex-col h-full shrink-0">
-            <!-- Header Brand -->
-            <div class="p-5 border-b border-borderSubtle shrink-0">
-                <div class="flex items-center space-x-3">
-                    <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold shadow-lg shadow-blue-500/30">
-                        <i class="fa-solid fa-code"></i>
-                    </div>
-                    <div>
-                        <h1 class="font-bold text-sm text-white tracking-wide">BNMIT • 25ISE135</h1>
-                        <p class="text-xs text-slate-400">Object Oriented Programming</p>
-                    </div>
+    <!-- Top Jupyter Notebook Header & Toolbar -->
+    <header id="top-header" class="sticky top-0 z-40 bg-white border-b border-gray-300 shadow-sm">
+        <!-- Row 1: Notebook Title & Kernel Status -->
+        <div class="flex items-center justify-between px-3 sm:px-6 py-2 border-b border-gray-200">
+            <div class="flex items-center space-x-3">
+                <!-- Mobile TOC Toggle -->
+                <button id="mobile-toc-btn" class="lg:hidden p-2 rounded hover:bg-gray-100 text-gray-700" title="Toggle Index Sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <!-- Authentic Jupyter Logo SVG -->
+                <div class="flex items-center space-x-2">
+                    <svg class="w-7 h-7" viewBox="0 0 44 51" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M22 4C11.5 4 3 9.8 3 17C3 14.5 11.5 9.5 22 9.5C32.5 9.5 41 14.5 41 17C41 9.8 32.5 4 22 4Z" fill="#F37626"/>
+                        <path d="M22 47C32.5 47 41 41.2 41 34C41 36.5 32.5 41.5 22 41.5C11.5 41.5 3 36.5 3 34C3 41.2 11.5 47 22 47Z" fill="#F37626"/>
+                        <circle cx="38" cy="7.5" r="2.8" fill="#767677"/>
+                        <circle cx="6.5" cy="43.5" r="3.5" fill="#4E4E4E"/>
+                        <circle cx="6.5" cy="8.5" r="1.8" fill="#9E9E9E"/>
+                    </svg>
+                    <span class="font-semibold text-gray-800 text-sm sm:text-base tracking-tight">Java_Lab_Programs.ipynb</span>
                 </div>
+                <span class="hidden sm:inline-block text-xs text-gray-500 bg-gray-100 px-2 py-0.5 rounded border border-gray-200">
+                    Last Checkpoint: Ready for Lab
+                </span>
             </div>
 
-            <!-- Search Filter Bar -->
-            <div class="p-4 border-b border-borderSubtle shrink-0">
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                        <i class="fa-solid fa-search text-xs"></i>
-                    </span>
-                    <input type="text" id="searchInput" placeholder="Search programs..." 
-                        class="w-full pl-9 pr-4 py-2 bg-cardBg border border-borderSubtle rounded-lg text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 transition-colors">
+            <!-- Right Kernel Indicator -->
+            <div class="flex items-center space-x-3">
+                <div class="flex items-center space-x-2 text-xs sm:text-sm font-medium text-gray-700 bg-gray-50 px-3 py-1 rounded border border-gray-200">
+                    <span>Java 17 (JDK)</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" title="Kernel Idle"></span>
                 </div>
             </div>
+        </div>
 
-            <!-- Vertical Stacked Navigation List (Scrollable independently) -->
-            <nav id="sidebarNav" class="flex-1 overflow-y-auto p-4 space-y-6">
-                <!-- Populated dynamically via JavaScript -->
+        <!-- Row 2: Jupyter Action Toolbar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-6 py-1.5 bg-[#f8f9fa] text-xs sm:text-sm">
+            <div class="flex items-center space-x-1.5">
+                <button id="toggle-sidebar-btn" class="hidden lg:inline-flex items-center px-2.5 py-1.5 bg-white border border-gray-300 rounded hover:bg-gray-100 text-gray-700 transition" title="Toggle Table of Contents">
+                    <i class="fas fa-list-ul mr-1.5 text-gray-600"></i> Index
+                </button>
+                <button id="toggle-outputs-btn" class="inline-flex items-center px-2.5 py-1.5 bg-white border border-gray-300 rounded hover:bg-gray-100 text-gray-700 transition" title="Show or Hide Sample Outputs">
+                    <i class="fas fa-terminal mr-1.5 text-orange-600"></i> <span id="outputs-btn-label">Hide Outputs</span>
+                </button>
+                <button id="copy-all-btn" class="inline-flex items-center px-2.5 py-1.5 bg-white border border-gray-300 rounded hover:bg-gray-100 text-gray-700 transition" title="Copy All 11 Programs">
+                    <i class="far fa-copy mr-1.5 text-blue-600"></i> <span id="copy-all-label">Copy All</span>
+                </button>
+                <button onclick="window.print()" class="hidden sm:inline-flex items-center px-2.5 py-1.5 bg-white border border-gray-300 rounded hover:bg-gray-100 text-gray-700 transition" title="Print / Clean View">
+                    <i class="fas fa-print mr-1.5 text-gray-600"></i> Print
+                </button>
+            </div>
+
+            <!-- Quick Search / Filter Input -->
+            <div class="relative flex-1 sm:flex-initial sm:w-64 md:w-72">
+                <i class="fas fa-search absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+                <input type="text" id="search-input" placeholder="Filter programs (e.g., Stack, JSP, Thread)..."
+                    class="w-full pl-8 pr-7 py-1 text-xs sm:text-sm bg-white border border-gray-300 rounded focus:outline-none focus:border-blue-500">
+                <button id="clear-search-btn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times-circle text-xs"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace: Collapsible Sidebar + Notebook Sheet -->
+    <div class="flex flex-1 relative">
+
+        <!-- Left Table of Contents / Index Sidebar -->
+        <aside id="toc-sidebar" class="fixed lg:sticky top-[89px] left-0 z-30 w-72 h-[calc(100vh-89px)] bg-white border-r border-gray-300 overflow-y-auto transition-transform duration-200 -translate-x-full lg:translate-x-0 flex-shrink-0">
+            <div class="p-3.5 border-b border-gray-200 flex items-center justify-between bg-gray-50">
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-600">
+                    <i class="fas fa-book-open mr-1.5 text-orange-500"></i> Table of Contents
+                </span>
+                <span class="text-[11px] bg-blue-100 text-blue-800 font-semibold px-2 py-0.5 rounded-full">11 Cells</span>
+            </div>
+            <nav id="sidebar-nav" class="p-2 space-y-0.5 text-xs">
+                <!-- Populated dynamically via JS -->
             </nav>
-
-            <!-- Footer Info -->
-            <div class="p-4 border-t border-borderSubtle text-xs text-slate-500 flex justify-between items-center shrink-0">
-                <span>Modules 1 &amp; 2 Index</span>
-                <span class="bg-cardBg px-2 py-1 rounded text-slate-400 font-mono">Java SE</span>
+            <div class="p-3 m-2 mt-4 bg-blue-50 border border-blue-200 rounded text-[11px] text-blue-900">
+                <p class="font-semibold mb-1"><i class="fas fa-keyboard mr-1"></i> Pro Tip</p>
+                <p>Click any cell to select it, then press <kbd class="px-1 py-0.5 bg-white border border-blue-300 rounded font-mono">Ctrl+C</kbd> (or click <strong>Copy Code</strong>) to copy clean code.</p>
             </div>
         </aside>
 
-        <!-- Main Content Area (Independent Scrollable Container) -->
-        <main class="flex-1 flex flex-col h-full overflow-y-auto">
-            <!-- Top Navbar / Info Banner -->
-            <header class="bg-panelBg border-b border-borderSubtle px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sticky top-0 z-20 backdrop-blur-md bg-opacity-90 shrink-0">
-                <div>
-                    <span id="activeModuleBadge" class="inline-block px-2.5 py-0.5 rounded text-[10px] font-semibold bg-blue-500/20 text-blue-400 mb-1 tracking-wider uppercase">Module 1</span>
-                    <h2 id="activeHeaderTitle" class="text-lg font-bold text-white tracking-tight">Rupee to Dollar Converter</h2>
-                </div>
-                <div class="flex items-center space-x-3">
-                    <button onclick="expandAll()" class="px-3 py-1.5 bg-cardBg hover:bg-slate-800 border border-borderSubtle text-xs font-medium text-slate-300 rounded-lg transition-colors flex items-center space-x-1.5">
-                        <i class="fa-solid fa-expand text-[10px]"></i>
-                        <span>Expand All</span>
-                    </button>
-                    <button onclick="collapseAll()" class="px-3 py-1.5 bg-cardBg hover:bg-slate-800 border border-borderSubtle text-xs font-medium text-slate-300 rounded-lg transition-colors flex items-center space-x-1.5">
-                        <i class="fa-solid fa-compress text-[10px]"></i>
-                        <span>Collapse All</span>
-                    </button>
-                </div>
-            </header>
+        <!-- Mobile Backdrop -->
+        <div id="sidebar-backdrop" class="fixed inset-0 bg-black/30 z-20 hidden lg:hidden"></div>
 
-            <!-- Programs Container Feed -->
-            <div id="programsContainer" class="p-6 max-w-5xl w-full mx-auto space-y-8 pb-16">
-                <!-- Dynamically rendered program cards -->
+        <!-- Centered Jupyter Notebook Paper Container -->
+        <main id="notebook-wrapper" class="flex-1 p-2 sm:p-5 md:p-8 overflow-x-hidden">
+            <div id="notebook-paper" class="max-w-5xl mx-auto bg-white border border-gray-300 shadow-md rounded-sm py-5 px-2 sm:px-6 md:px-10">
+
+                <!-- Markdown Cell 0: Title & Quick Index -->
+                <div class="jp-cell active-cell pl-3 sm:pl-4 py-3 mb-6" tabindex="0">
+                    <div class="border-b border-gray-200 pb-3 mb-4">
+                        <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 tracking-tight">
+                            Java Lab Programs — Quick Copy &amp; Execute Sheet
+                        </h1>
+                        <p class="text-sm text-gray-600 mt-1">
+                            Short, exam-ready, and easy-to-remember implementations for all 11 lab experiments. Click <strong>Copy Code</strong> on any cell to copy clean source code without line numbers or prompts.
+                        </p>
+                    </div>
+
+                    <!-- Inline Markdown Index Box -->
+                    <div class="bg-[#f8f9fa] border border-gray-200 rounded-md p-3.5 sm:p-4">
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-gray-700 mb-2.5 flex items-center">
+                            <i class="fas fa-list-ol mr-2 text-blue-600"></i> Program Index (Jump to Cell)
+                        </h2>
+                        <div id="markdown-index-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-1.5 text-xs sm:text-sm">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dynamic Container for All 11 Code Cells -->
+                <div id="cells-container" class="space-y-6">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+                <!-- Empty Search State -->
+                <div id="no-results-box" class="hidden text-center py-12 px-4">
+                    <i class="fas fa-search text-3xl text-gray-300 mb-2"></i>
+                    <p class="text-gray-600 font-medium">No matching Java programs found.</p>
+                    <button id="reset-filter-btn" class="mt-3 px-3 py-1.5 text-xs bg-blue-600 text-white rounded hover:bg-blue-700">
+                        Show All 11 Programs
+                    </button>
+                </div>
+
+                <!-- Markdown Cell Footer: Quick Memory Tricks -->
+                <div class="jp-cell pl-3 sm:pl-4 py-3 mt-8 border-t border-gray-200 pt-6" tabindex="0">
+                    <h3 class="text-base font-bold text-gray-800 mb-2 flex items-center">
+                        <i class="fas fa-lightbulb text-amber-500 mr-2"></i> 4 Patterns to Memorize Everything Fast
+                    </h3>
+                    <ul class="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-700">
+                        <li><strong>Standard Entry Point:</strong> Programs 3.1 through 4.2 all use <code class="bg-gray-100 px-1.5 py-0.5 rounded text-pink-700">public class Main</code> so you can save and execute them using <code class="bg-gray-100 px-1.5 py-0.5 rounded">Main.java</code>.</li>
+                        <li><strong>One Import Rule:</strong> Whenever you need <code class="bg-gray-100 px-1 rounded">Scanner</code>, <code class="bg-gray-100 px-1 rounded">Date</code>, or <code class="bg-gray-100 px-1 rounded">Random</code>, just write <code class="bg-gray-100 px-1.5 py-0.5 rounded text-blue-800">import java.util.*;</code> at the top.</li>
+                        <li><strong>Custom Exceptions (3.3 &amp; 3.4):</strong> Extend <code class="bg-gray-100 px-1 rounded">Exception</code>, pass the message via <code class="bg-gray-100 px-1 rounded">super(msg)</code>, and catch <code class="bg-gray-100 px-1 rounded">Exception e</code> to print <code class="bg-gray-100 px-1 rounded">e.getMessage()</code>.</li>
+                        <li><strong>wait() / notify() Rule (3.5, 3.6, 4.2):</strong> Wrap <code class="bg-gray-100 px-1 rounded">wait()</code> inside a <code class="bg-gray-100 px-1 rounded">synchronized</code> method/block and call <code class="bg-gray-100 px-1 rounded">notify()</code> / <code class="bg-gray-100 px-1 rounded">notifyAll()</code> right after updating the shared state.</li>
+                    </ul>
+                </div>
+
             </div>
         </main>
     </div>
 
+    <!-- Floating Toast Notification for Keyboard Shortcuts / Copy All -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 bg-gray-900 text-white text-xs sm:text-sm px-4 py-2.5 rounded shadow-lg flex items-center space-x-2 opacity-0 pointer-events-none transition-opacity duration-200">
+        <i class="fas fa-check-circle text-emerald-400"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
     <script>
-        const modulesData = [
+        // Dataset containing all 11 exact Java / JSP lab programs
+        const LAB_PROGRAMS = [
             {
-                moduleTitle: "Module 1: Basics of Java & OOP",
-                moduleId: "mod1",
-                programs: [
-                    {
-                        id: "m1-p1",
-                        title: "1. Rupees to Dollar Converter",
-                        filename: "RupeeToDollar.java",
-                        desc: "Write a program to convert rupees to dollar. 60 rupees = 1 dollar.",
-                        code: `import java.util.Scanner;
+                id: "prog-1",
+                num: "1",
+                inIndex: 1,
+                title: "Servlet – Current Date and Time",
+                filename: "DateTimeServlet.java",
+                lang: "java",
+                category: "Web (Servlet & JSP)",
+                keywords: "servlet httpservlet doget date printwriter",
+                code: `import java.io.*;
+import java.util.*;
+import javax.servlet.*;
+import javax.servlet.http.*;
 
-public class RupeeToDollar {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter amount in Rupees: ");
-        double rupees = scanner.nextDouble();
-        
-        double dollars = rupees / 60.0;
-        System.out.println(rupees + " Rupees is equal to " + dollars + " Dollars.");
-        scanner.close();
+public class DateTimeServlet extends HttpServlet {
+    public void doGet(HttpServletRequest req, HttpServletResponse res) throws IOException {
+        res.setContentType("text/html");
+        PrintWriter out = res.getWriter();
+        out.println("<h2>Current Date and Time</h2>");
+        out.println("<p>" + new Date() + "</p>");
     }
-}`
-                    },
-                    {
-                        id: "m1-p2",
-                        title: "2. Student Percentage Calculator",
-                        filename: "StudentPercentage.java",
-                        desc: "Write a program that calculates the percentage marks of the student if marks of 6 subjects are given.",
-                        code: `import java.util.Scanner;
-
-public class StudentPercentage {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        double totalMarks = 0;
-        int numSubjects = 6;
-        
-        System.out.println("Enter marks for 6 subjects (out of 100 each):");
-        for (int i = 1; i <= numSubjects; i++) {
-            System.out.print("Subject " + i + ": ");
-            totalMarks += scanner.nextDouble();
-        }
-        
-        double percentage = (totalMarks / (numSubjects * 100)) * 100;
-        System.out.println("Total Marks: " + totalMarks + " / 600");
-        System.out.println("Percentage: " + percentage + "%");
-        scanner.close();
-    }
-}`
-                    },
-                    {
-                        id: "m1-p3",
-                        title: "3. Mathematical Operations",
-                        filename: "MathOperations.java",
-                        desc: "Write a program to enter two numbers and perform mathematical operations on them.",
-                        code: `import java.util.Scanner;
-
-public class MathOperations {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        
-        System.out.print("Enter first number: ");
-        double num1 = scanner.nextDouble();
-        
-        System.out.print("Enter second number: ");
-        double num2 = scanner.nextDouble();
-        
-        System.out.println("\\n--- Results ---");
-        System.out.println("Addition: " + (num1 + num2));
-        System.out.println("Subtraction: " + (num1 - num2));
-        System.out.println("Multiplication: " + (num1 * num2));
-        
-        if (num2 != 0) {
-            System.out.println("Division: " + (num1 / num2));
-            System.out.println("Modulus: " + (num1 % num2));
-        } else {
-            System.out.println("Division and Modulus by zero are not allowed.");
-        }
-        scanner.close();
-    }
-}`
-                    },
-                    {
-                        id: "m1-p4",
-                        title: "4. Diamond Pattern Printer",
-                        filename: "DiamondPattern.java",
-                        desc: "Write an interactive program to print a diamond shape.",
-                        code: `import java.util.Scanner;
-
-public class DiamondPattern {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter the number of rows (half of the diamond): ");
-        int n = scanner.nextInt();
-        
-        // Upper half
-        for (int i = 1; i <= n; i++) {
-            for (int j = i; j < n; j++) {
-                System.out.print(" ");
-            }
-            for (int j = 1; j <= (2 * i - 1); j++) {
-                System.out.print("*");
-            }
-            System.out.println();
-        }
-        
-        // Lower half
-        for (int i = n - 1; i >= 1; i--) {
-            for (int j = n; j > i; j--) {
-                System.out.print(" ");
-            }
-            for (int j = 1; j <= (2 * i - 1); j++) {
-                System.out.print("*");
-            }
-            System.out.println();
-        }
-        scanner.close();
-    }
-}`
-                    },
-                    {
-                        id: "m1-p5",
-                        title: "5. Box Class & Constructors",
-                        filename: "BoxDemo.java",
-                        desc: "Program to define class Box and constructors. Demonstrate constructors.",
-                        code: `class Box {
-    double width, height, depth;
-
-    // Default constructor
-    Box() {
-        width = height = depth = 0;
-    }
-
-    // Parameterized constructor (Cube)
-    Box(double len) {
-        width = height = depth = len;
-    }
-
-    // Parameterized constructor (Cuboid)
-    Box(double w, double h, double d) {
-        width = w;
-        height = h;
-        depth = d;
-    }
-
-    double volume() {
-        return width * height * depth;
-    }
-}
-
-public class BoxDemo {
-    public static void main(String[] args) {
-        Box box1 = new Box();
-        Box box2 = new Box(5.0);
-        Box box3 = new Box(3.0, 4.0, 5.0);
-
-        System.out.println("Volume of box1 (Default): " + box1.volume());
-        System.out.println("Volume of box2 (Cube): " + box2.volume());
-        System.out.println("Volume of box3 (Cuboid): " + box3.volume());
-    }
-}`
-                    },
-                    {
-                        id: "m1-p6",
-                        title: "6. Method Overloading Demo",
-                        filename: "MethodOverloadingDemo.java",
-                        desc: "Program to define class Addition, methods and objects. Demonstrate method overloading to add 2 integers, 3 floating numbers and 2 strings.",
-                        code: `class Addition {
-    // Add two integers
-    int add(int a, int b) {
-        return a + b;
-    }
-
-    // Add three floating-point numbers
-    double add(double a, double b, double c) {
-        return a + b + c;
-    }
-
-    // Concatenate two strings
-    String add(String a, String b) {
-        return a + b;
-    }
-}
-
-public class MethodOverloadingDemo {
-    public static void main(String[] args) {
-        Addition obj = new Addition();
-
-        System.out.println("Sum of 2 integers (10, 20): " + obj.add(10, 20));
-        System.out.println("Sum of 3 floats (5.5, 2.1, 3.3): " + obj.add(5.5, 2.1, 3.3));
-        System.out.println("Concatenation of 2 strings (\"Hello, \", \"World!\"): " + obj.add("Hello, ", "World!"));
-    }
-}`
-                    }
-                ]
+}`,
+                output: `HTML Browser Output:\nCurrent Date and Time\nSat Dec 12 11:36:00 IST 2026`
             },
             {
-                moduleTitle: "Module 2: Strings & Inheritance",
-                moduleId: "mod2",
-                programs: [
-                    {
-                        id: "m2-p1",
-                        title: "1. String Length & Second Half",
-                        filename: "SecondHalfString.java",
-                        desc: "Write a program to find length of string and print second half of the string.",
-                        code: `import java.util.Scanner;
+                id: "prog-2",
+                num: "2",
+                inIndex: 2,
+                title: "JSP – Current Date and Time",
+                filename: "index.jsp",
+                lang: "markup",
+                category: "Web (Servlet & JSP)",
+                keywords: "jsp page import expression tag date",
+                code: `<%@ page import="java.util.*" %>
+<html>
+<body>
+    <h2>Current Date and Time</h2>
+    <p><%= new Date() %></p>
+</body>
+</html>`,
+                output: `HTML Browser Output:\nCurrent Date and Time\nSat Dec 12 11:36:00 IST 2026`
+            },
+            {
+                id: "prog-3-1",
+                num: "3.1",
+                inIndex: 3,
+                title: "Stack Using Interface",
+                filename: "Main.java",
+                lang: "java",
+                category: "Interfaces & Data Structures",
+                keywords: "stack interface push pop show intstack array",
+                code: `interface Stack {
+    void push(int x);
+    void pop();
+    void show();
+}
 
-public class SecondHalfString {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter a string: ");
-        String str = scanner.nextLine();
-        
-        int length = str.length();
-        System.out.println("Length of the string: " + length);
-        System.out.println("Second half of the string: " + str.substring(length / 2));
-        
-        scanner.close();
+class IntStack implements Stack {
+    int[] a = new int[5];
+    int top = -1;
+
+    public void push(int x) {
+        if (top == 4) System.out.println("Stack Full");
+        else a[++top] = x;
     }
-}`
-                    },
-                    {
-                        id: "m2-p2",
-                        title: "2. Vowels & Consonants Counter",
-                        filename: "VowelConsonantCount.java",
-                        desc: "Write a program to accept a line and check how many consonants and vowels are there in line.",
-                        code: `import java.util.Scanner;
 
-public class VowelConsonantCount {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter a line of text: ");
-        String line = scanner.nextLine().toLowerCase();
-        
-        int vowels = 0, consonants = 0;
-        for (int i = 0; i < line.length(); i++) {
-            char ch = line.charAt(i);
-            if (ch >= 'a' && ch <= 'z') {
-                if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
-                    vowels++;
-                } else {
-                    consonants++;
-                }
-            }
-        }
-        
-        System.out.println("Total Vowels: " + vowels);
-        System.out.println("Total Consonants: " + consonants);
-        scanner.close();
+    public void pop() {
+        if (top == -1) System.out.println("Stack Empty");
+        else System.out.println("Deleted: " + a[top--]);
     }
-}`
-                    },
-                    {
-                        id: "m2-p3",
-                        title: "3. Capital Letter Word Counter",
-                        filename: "CapitalWordCount.java",
-                        desc: "Write a program to count the number of words that start with capital letters.",
-                        code: `import java.util.Scanner;
 
-public class CapitalWordCount {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter a sentence: ");
-        String sentence = scanner.nextLine();
-        
-        String[] words = sentence.split("\\\\s+");
-        int count = 0;
-        
-        for (String word : words) {
-            if (!word.isEmpty() && Character.isUpperCase(word.charAt(0))) {
-                count++;
-            }
-        }
-        
-        System.out.println("Number of words starting with a capital letter: " + count);
-        scanner.close();
-    }
-}`
-                    },
-                    {
-                        id: "m2-p4",
-                        title: "4. Palindrome Checker",
-                        filename: "PalindromeChecker.java",
-                        desc: "Write a program to find that given number or string is palindrome or not.",
-                        code: `import java.util.Scanner;
-
-public class PalindromeChecker {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter a string or number: ");
-        String input = scanner.next();
-        
-        String reversed = new StringBuilder(input).reverse().toString();
-        
-        if (input.equalsIgnoreCase(reversed)) {
-            System.out.println("\\"" + input + "\\" is a Palindrome.");
-        } else {
-            System.out.println("\\"" + input + "\\" is NOT a Palindrome.");
-        }
-        scanner.close();
-    }
-}`
-                    },
-                    {
-                        id: "m2-p5",
-                        title: "5. Cumulative Vowel Counter",
-                        filename: "CumulativeVowelCounter.java",
-                        desc: "Create a class which asks user for sentence, displays vowel counts, runs until 'quit', and displays total cumulative count.",
-                        code: `import java.util.Scanner;
-
-public class CumulativeVowelCounter {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        int totalA = 0, totalE = 0, totalI = 0, totalO = 0, totalU = 0;
-
-        while (true) {
-            System.out.print("Enter a sentence (type 'quit' to exit): ");
-            String sentence = scanner.nextLine();
-            
-            if (sentence.trim().equalsIgnoreCase("quit")) {
-                break;
-            }
-
-            int countA = 0, countE = 0, countI = 0, countO = 0, countU = 0;
-            for (char ch : sentence.toLowerCase().toCharArray()) {
-                switch (ch) {
-                    case 'a': countA++; totalA++; break;
-                    case 'e': countE++; totalE++; break;
-                    case 'i': countI++; totalI++; break;
-                    case 'o': countO++; totalO++; break;
-                    case 'u': countU++; totalU++; break;
-                }
-            }
-
-            System.out.println("Vowels in this sentence -> A: " + countA + ", E: " + countE + ", I: " + countI + ", O: " + countO + ", U: " + countU);
-        }
-
-        System.out.println("\\n--- Total Vowel Count Across All Sentences ---");
-        System.out.println("A: " + totalA + ", E: " + totalE + ", I: " + totalI + ", O: " + totalO + ", U: " + totalU);
-        scanner.close();
-    }
-}`
-                    },
-                    {
-                        id: "m2-p6",
-                        title: "6. Interactive String Pyramid",
-                        filename: "StringPyramid.java",
-                        desc: "Write an interactive program to print a string entered in a pyramid form.",
-                        code: `import java.util.Scanner;
-
-public class StringPyramid {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter a string: ");
-        String str = scanner.next();
-        int n = str.length();
-
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n - i - 1; j++) {
-                System.out.print(" ");
-            }
-            for (int j = 0; j <= i; j++) {
-                System.out.print(str.charAt(j) + " ");
-            }
-            System.out.println();
-        }
-        scanner.close();
-    }
-}`
-                    },
-                    {
-                        id: "m2-p7",
-                        title: "7. Shape Inheritance & Overriding",
-                        filename: "ShapeOverrideDemo.java",
-                        desc: "Program to define base class Shapes with methods, and derived classes Square, Triangle, Rectangle, and Circle showing method overriding.",
-                        code: `class Shapes {
-    void area() {
-        System.out.println("Area calculation method in base class.");
+    public void show() {
+        for (int i = top; i >= 0; i--)
+            System.out.println(a[i]);
     }
 }
 
-class Square extends Shapes {
-    double side;
-    Square(double side) { this.side = side; }
-    @Override
-    void area() {
-        System.out.println("Area of Square: " + (side * side));
-    }
-}
-
-class Triangle extends Shapes {
-    double base, height;
-    Triangle(double base, double height) { this.base = base; this.height = height; }
-    @Override
-    void area() {
-        System.out.println("Area of Triangle: " + (0.5 * base * height));
-    }
-}
-
-class Rectangle extends Shapes {
-    double length, width;
-    Rectangle(double length, double width) { this.length = length; this.width = width; }
-    @Override
-    void area() {
-        System.out.println("Area of Rectangle: " + (length * width));
-    }
-}
-
-class Circle extends Shapes {
-    double radius;
-    Circle(double radius) { this.radius = radius; }
-    @Override
-    void area() {
-        System.out.println("Area of Circle: " + (Math.PI * radius * radius));
-    }
-}
-
-public class ShapeOverrideDemo {
+public class Main {
     public static void main(String[] args) {
-        Shapes shape;
-
-        shape = new Square(4.0);
-        shape.area();
-
-        shape = new Triangle(3.0, 5.0);
-        shape.area();
-
-        shape = new Rectangle(4.0, 6.0);
-        shape.area();
-
-        shape = new Circle(3.0);
-        shape.area();
+        Stack s = new IntStack();
+        s.push(10);
+        s.push(20);
+        s.push(30);
+        s.show();
+        s.pop();
+        s.show();
     }
-}`
+}`,
+                output: `30\n20\n10\nDeleted: 30\n20\n10`
+            },
+            {
+                id: "prog-3-2",
+                num: "3.2",
+                inIndex: 4,
+                title: "Queue Using Interface",
+                filename: "Main.java",
+                lang: "java",
+                category: "Interfaces & Data Structures",
+                keywords: "queue interface insert delete display stringqueue front rear",
+                code: `interface Queue {
+    void insert(String x);
+    void delete();
+    void display();
+}
+
+class StringQueue implements Queue {
+    String[] a = new String[5];
+    int front = 0, rear = -1;
+
+    public void insert(String x) {
+        if (rear == 4) System.out.println("Queue Full");
+        else a[++rear] = x;
+    }
+
+    public void delete() {
+        if (front > rear) System.out.println("Queue Empty");
+        else System.out.println("Deleted: " + a[front++]);
+    }
+
+    public void display() {
+        for (int i = front; i <= rear; i++)
+            System.out.println(a[i]);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Queue q = new StringQueue();
+        q.insert("Apple");
+        q.insert("Banana");
+        q.insert("Mango");
+        q.display();
+        q.delete();
+        q.display();
+    }
+}`,
+                output: `Apple\nBanana\nMango\nDeleted: Apple\nBanana\nMango`
+            },
+            {
+                id: "prog-3-3",
+                num: "3.3",
+                inIndex: 5,
+                title: "Student Mobile Number Validation",
+                filename: "Main.java",
+                lang: "java",
+                category: "Exception Handling",
+                keywords: "exception custom invalidmobileexception regex matches student scanner",
+                code: `import java.util.*;
+
+class InvalidMobileException extends Exception {
+    InvalidMobileException(String msg) {
+        super(msg);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            System.out.print("Enter Name, USN, Branch, Mobile: ");
+            String name = sc.next();
+            String usn = sc.next();
+            String branch = sc.next();
+            String mobile = sc.next();
+
+            if (!mobile.matches("[1-9][0-9]{9}"))
+                throw new InvalidMobileException("Invalid Mobile Number");
+
+            System.out.println("Student: " + name + ", " + usn + ", " + branch + ", " + mobile);
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+    }
+}`,
+                output: `Enter Name, USN, Branch, Mobile: Rahul 1BM22CS001 CSE 9876543210\nStudent: Rahul, 1BM22CS001, CSE, 9876543210`
+            },
+            {
+                id: "prog-3-4",
+                num: "3.4",
+                inIndex: 6,
+                title: "Non-Integer Division Exception",
+                filename: "Main.java",
+                lang: "java",
+                category: "Exception Handling",
+                keywords: "exception nonintresultexception division fractional modulo",
+                code: `import java.util.*;
+
+class NonIntResultException extends Exception {
+    NonIntResultException(int a, int b) {
+        super("Fractional result: " + a + "/" + b);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            System.out.print("Enter two numbers: ");
+            int a = sc.nextInt();
+            int b = sc.nextInt();
+
+            if (a % b != 0)
+                throw new NonIntResultException(a, b);
+
+            System.out.println("Result = " + (a / b));
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}`,
+                output: `Enter two numbers: 7 2\nFractional result: 7/2`
+            },
+            {
+                id: "prog-3-5",
+                num: "3.5",
+                inIndex: 7,
+                title: "Synchronized Increment & Decrement",
+                filename: "Main.java",
+                lang: "java",
+                category: "Multithreading & Synchronization",
+                keywords: "thread synchronized wait notify increment decrement counter",
+                code: `class Counter {
+    int count = 0;
+
+    synchronized void increment() throws Exception {
+        while (count == 3) wait();
+        count++;
+        System.out.println("Incremented: " + count);
+        notify();
+    }
+
+    synchronized void decrement() throws Exception {
+        while (count == 0) wait();
+        count--;
+        System.out.println("Decremented: " + count);
+        notify();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Counter c = new Counter();
+        new Thread(() -> {
+            try { for (int i = 0; i < 5; i++) c.increment(); } catch (Exception e) {}
+        }).start();
+
+        new Thread(() -> {
+            try { for (int i = 0; i < 5; i++) c.decrement(); } catch (Exception e) {}
+        }).start();
+    }
+}`,
+                output: `Incremented: 1\nIncremented: 2\nIncremented: 3\nDecremented: 2\nDecremented: 1\n...`
+            },
+            {
+                id: "prog-3-6",
+                num: "3.6",
+                inIndex: 8,
+                title: "Bank Deposit & Withdraw",
+                filename: "Main.java",
+                lang: "java",
+                category: "Multithreading & Synchronization",
+                keywords: "bank withdraw deposit synchronized wait notify inter-thread",
+                code: `import java.util.*;
+
+class Bank {
+    int balance = 1000;
+
+    synchronized void withdraw(int amount) throws Exception {
+        while (balance < amount) {
+            System.out.println("Insufficient balance. Waiting...");
+            wait();
+        }
+        balance -= amount;
+        System.out.println("Withdrawn: " + amount + " | Balance: " + balance);
+    }
+
+    synchronized void deposit(int amount) {
+        balance += amount;
+        System.out.println("Deposited: " + amount + " | Balance: " + balance);
+        notify();
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Bank b = new Bank();
+        System.out.print("Enter withdraw and deposit amounts: ");
+        int w = sc.nextInt();
+        int d = sc.nextInt();
+
+        new Thread(() -> {
+            try { b.withdraw(w); } catch (Exception e) {}
+        }).start();
+
+        new Thread(() -> {
+            try { Thread.sleep(1000); b.deposit(d); } catch (Exception e) {}
+        }).start();
+    }
+}`,
+                output: `Enter withdraw and deposit amounts: 1500 1000\nInsufficient balance. Waiting...\nDeposited: 1000 | Balance: 2000\nWithdrawn: 1500 | Balance: 500`
+            },
+            {
+                id: "prog-4-1",
+                num: "4.1",
+                inIndex: 9,
+                title: "Two Threads Printing Strings",
+                filename: "Main.java",
+                lang: "java",
+                category: "Multithreading & Synchronization",
+                keywords: "thread java programming language loop concurrent",
+                code: `public class Main {
+    public static void main(String[] args) {
+        new Thread(() -> {
+            for (int i = 1; i <= 10; i++)
+                System.out.println("JAVA");
+        }).start();
+
+        new Thread(() -> {
+            for (int i = 1; i <= 15; i++)
+                System.out.println("PROGRAMMING LANGUAGE");
+        }).start();
+    }
+}`,
+                output: `JAVA\nPROGRAMMING LANGUAGE\nJAVA\nPROGRAMMING LANGUAGE\n...`
+            },
+            {
+                id: "prog-4-2",
+                num: "4.2",
+                inIndex: 10,
+                title: "Random Number, Square, and Cube Threads",
+                filename: "Main.java",
+                lang: "java",
+                category: "Multithreading & Synchronization",
+                keywords: "random square cube thread notifyall wait lock",
+                code: `import java.util.*;
+
+public class Main {
+    static int n;
+
+    public static void main(String[] args) {
+        Object lock = new Object();
+
+        new Thread(() -> {
+            try {
+                for (int i = 0; i < 5; i++) {
+                    Thread.sleep(1000);
+                    synchronized (lock) {
+                        n = new Random().nextInt(10) + 1;
+                        System.out.println("\\nNumber: " + n);
+                        lock.notifyAll();
                     }
-                ]
+                }
+            } catch (Exception e) {}
+        }).start();
+
+        new Thread(() -> {
+            try {
+                for (int i = 0; i < 5; i++) {
+                    synchronized (lock) {
+                        lock.wait();
+                        System.out.println("Square: " + (n * n));
+                    }
+                }
+            } catch (Exception e) {}
+        }).start();
+
+        new Thread(() -> {
+            try {
+                for (int i = 0; i < 5; i++) {
+                    synchronized (lock) {
+                        lock.wait();
+                        System.out.println("Cube: " + (n * n * n));
+                    }
+                }
+            } catch (Exception e) {}
+        }).start();
+    }
+}`,
+                output: `Number: 4\nSquare: 16\nCube: 64\n\nNumber: 7\nSquare: 49\nCube: 343`
+            },
+            {
+                id: "prog-4-3",
+                num: "4.3",
+                inIndex: 11,
+                title: "Multiplication Tables Using join()",
+                filename: "Table.java",
+                lang: "java",
+                category: "Multithreading & Synchronization",
+                keywords: "multiplication table thread join extends sequential",
+                code: `class Table extends Thread {
+    int n;
+
+    Table(int n) {
+        this.n = n;
+    }
+
+    public void run() {
+        for (int i = 1; i <= 10; i++)
+            System.out.println(n + " x " + i + " = " + (n * i));
+    }
+
+    public static void main(String[] args) throws Exception {
+        for (int n = 2; n <= 10; n++) {
+            Table t = new Table(n);
+            t.start();
+            t.join();
+        }
+    }
+}`,
+                output: `2 x 1 = 2\n2 x 2 = 4\n...\n10 x 10 = 100`
             }
         ];
 
-        function renderApp() {
-            const sidebarNav = document.getElementById('sidebarNav');
-            const programsContainer = document.getElementById('programsContainer');
+        // State
+        let showOutputs = true;
+        let selectedCellId = null;
 
-            let sidebarHtml = '';
-            let contentHtml = '';
+        // DOM References
+        const cellsContainer = document.getElementById('cells-container');
+        const sidebarNav = document.getElementById('sidebar-nav');
+        const markdownIndexGrid = document.getElementById('markdown-index-grid');
+        const searchInput = document.getElementById('search-input');
+        const clearSearchBtn = document.getElementById('clear-search-btn');
+        const noResultsBox = document.getElementById('no-results-box');
+        const toastEl = document.getElementById('toast-notification');
+        const toastMsgEl = document.getElementById('toast-message');
 
-            modulesData.forEach(mod => {
-                sidebarHtml += `
-                    <div class="space-y-2">
-                        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-3 py-1 bg-cardBg/50 rounded">${mod.moduleTitle}</div>
-                        <div class="space-y-1">
-                `;
-
-                mod.programs.forEach(prog => {
-                    sidebarHtml += `
-                        <a href="#${prog.id}" onclick="setActiveProgram('${prog.id}', '${mod.moduleTitle}')" id="nav-${prog.id}" 
-                            class="sidebar-item flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-cardBg transition-all group">
-                            <span class="truncate pr-2">${prog.title}</span>
-                            <i class="fa-solid fa-chevron-right text-[9px] text-slate-600 group-hover:text-blue-400 transition-colors"></i>
-                        </a>
-                    `;
-
-                    contentHtml += `
-                        <section id="${prog.id}" class="program-card bg-panelBg border border-borderSubtle rounded-xl overflow-hidden shadow-xl transition-all hover:border-slate-700">
-                            <!-- Card Header -->
-                            <div class="px-6 py-4 bg-cardBg border-b border-borderSubtle flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                                <div>
-                                    <div class="flex items-center space-x-2 mb-1">
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-500/10 text-blue-400">${mod.moduleTitle.split(':')[0]}</span>
-                                        <span class="text-xs font-mono text-slate-400"><i class="fa-regular fa-file-code mr-1"></i>${prog.filename}</span>
-                                    </div>
-                                    <h3 class="text-base font-bold text-white tracking-tight">${prog.title}</h3>
-                                </div>
-                                <button onclick="copyCode(this, '${prog.id}')" 
-                                    class="inline-flex items-center space-x-2 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 active:scale-95 border border-borderSubtle rounded-lg text-xs font-medium text-slate-200 transition-all shadow-sm">
-                                    <i class="fa-regular fa-copy text-blue-400"></i>
-                                    <span>Copy Code</span>
-                                </button>
-                            </div>
-
-                            <!-- Description -->
-                            <div class="px-6 py-3 bg-panelBg/50 border-b border-borderSubtle/50 text-xs text-slate-300">
-                                <span class="font-semibold text-slate-400">Problem:</span> ${prog.desc}
-                            </div>
-
-                            <!-- Code Block Viewer -->
-                            <div class="relative bg-[#070b12] p-4 sm:p-6 overflow-x-auto">
-                                <pre><code id="code-${prog.id}" class="text-xs sm:text-sm text-slate-200 leading-relaxed">${escapeHtml(prog.code)}</code></pre>
-                            </div>
-                        </section>
-                    `;
-                });
-
-                sidebarHtml += `</div></div>`;
-            });
-
-            sidebarNav.innerHTML = sidebarHtml;
-            programsContainer.innerHTML = contentHtml;
-        }
-
-        function escapeHtml(unsafe) {
-            return unsafe
+        // Helper: Escape HTML for safe rendering in PrismJS
+        function escapeHtml(str) {
+            return str
                 .replace(/&/g, "&amp;")
                 .replace(/</g, "&lt;")
                 .replace(/>/g, "&gt;")
@@ -657,84 +699,313 @@ public class ShapeOverrideDemo {
                 .replace(/'/g, "&#039;");
         }
 
-        function copyCode(btn, progId) {
-            const codeElem = document.getElementById(`code-${progId}`);
-            const textToCopy = codeElem.textContent;
-
+        // Helper: Cross-browser & iFrame-safe clipboard copy
+        function copyToClipboard(text, successMessage = "Copied to clipboard!") {
             const textarea = document.createElement('textarea');
-            textarea.value = textToCopy;
+            textarea.value = text;
             textarea.style.position = 'fixed';
-            textarea.style.opacity = '0';
+            textarea.style.left = '-9999px';
+            textarea.style.top = '0';
             document.body.appendChild(textarea);
             textarea.focus();
             textarea.select();
 
+            let copied = false;
             try {
-                const successful = document.execCommand('copy');
-                if (successful) {
-                    const originalHtml = btn.innerHTML;
-                    btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i><span class="text-emerald-400">Copied!</span>`;
-                    btn.classList.add('border-emerald-500/50');
-                    setTimeout(() => {
-                        btn.innerHTML = originalHtml;
-                        btn.classList.remove('border-emerald-500/50');
-                    }, 2000);
-                }
+                copied = document.execCommand('copy');
             } catch (err) {
-                console.error('Copy error:', err);
+                copied = false;
             }
             document.body.removeChild(textarea);
+
+            if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).catch(() => {});
+            }
+            showToast(successMessage);
         }
 
-        function setActiveProgram(progId, modTitle) {
-            document.querySelectorAll('.sidebar-item').forEach(el => {
-                el.classList.remove('bg-blue-600/10', 'text-white', 'border-l-2', 'border-blue-500');
+        // Toast helper
+        let toastTimeout;
+        function showToast(msg) {
+            toastMsgEl.textContent = msg;
+            toastEl.classList.remove('opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        // Render Sidebar TOC & Top Markdown Index
+        function renderIndexes() {
+            sidebarNav.innerHTML = '';
+            markdownIndexGrid.innerHTML = '';
+
+            LAB_PROGRAMS.forEach((prog) => {
+                // Sidebar Link
+                const sideLink = document.createElement('a');
+                sideLink.href = `#${prog.id}`;
+                sideLink.dataset.target = prog.id;
+                sideLink.className = 'toc-link flex items-center justify-between px-2.5 py-2 rounded text-gray-700 hover:bg-gray-100 transition border-l-2 border-transparent';
+                sideLink.innerHTML = `
+                    <div class="truncate pr-2">
+                        <span class="font-mono font-semibold text-indigo-800 mr-1">[${prog.inIndex}]</span>
+                        <span class="font-semibold text-gray-800">${prog.num}:</span>
+                        <span>${prog.title}</span>
+                    </div>
+                    <span class="text-[10px] font-mono text-gray-400 flex-shrink-0">${prog.filename}</span>
+                `;
+                sideLink.addEventListener('click', () => {
+                    closeMobileSidebar();
+                    setActiveCell(prog.id);
+                });
+                sidebarNav.appendChild(sideLink);
+
+                // Inline Markdown Index Link
+                const mdLink = document.createElement('a');
+                mdLink.href = `#${prog.id}`;
+                mdLink.className = 'flex items-center justify-between py-1 px-2 rounded hover:bg-blue-50 text-blue-700 hover:text-blue-900 transition group';
+                mdLink.innerHTML = `
+                    <span class="truncate">
+                        <span class="font-mono text-xs text-gray-500 mr-1.5">In [${prog.inIndex}]:</span>
+                        <strong class="font-semibold">${prog.num}</strong> — <span class="underline decoration-blue-200 group-hover:decoration-blue-600">${prog.title}</span>
+                    </span>
+                    <span class="text-[11px] font-mono text-gray-500 bg-white border border-gray-200 px-1.5 py-0.2 rounded ml-2 flex-shrink-0">${prog.filename}</span>
+                `;
+                mdLink.addEventListener('click', () => setActiveCell(prog.id));
+                markdownIndexGrid.appendChild(mdLink);
             });
-            const activeNav = document.getElementById(`nav-${progId}`);
-            if (activeNav) {
-                activeNav.classList.add('bg-blue-600/10', 'text-white', 'border-l-2', 'border-blue-500');
+        }
+
+        // Render Notebook Code Cells
+        function renderCells(filterText = '') {
+            const query = filterText.trim().toLowerCase();
+            cellsContainer.innerHTML = '';
+            let visibleCount = 0;
+
+            LAB_PROGRAMS.forEach((prog) => {
+                const haystack = `${prog.num} ${prog.title} ${prog.filename} ${prog.category} ${prog.keywords} ${prog.code}`.toLowerCase();
+                if (query && !haystack.includes(query)) {
+                    return;
+                }
+                visibleCount++;
+
+                const cell = document.createElement('section');
+                cell.id = prog.id;
+                cell.tabIndex = 0;
+                cell.className = `jp-cell scroll-mt-28 pl-2 sm:pl-4 py-2 rounded-r focus:outline-none ${selectedCellId === prog.id ? 'active-cell' : ''}`;
+
+                const escapedCode = escapeHtml(prog.code);
+                const escapedOutput = escapeHtml(prog.output);
+
+                cell.innerHTML = `
+                    <!-- Markdown Sub-header for Cell -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2 pl-0 sm:pl-20">
+                        <div class="flex items-center space-x-2">
+                            <span class="px-2 py-0.5 text-xs font-bold bg-indigo-50 text-indigo-800 border border-indigo-200 rounded">
+                                Program ${prog.num}
+                            </span>
+                            <h2 class="text-base sm:text-lg font-bold text-gray-900">
+                                ${prog.title}
+                            </h2>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-gray-500 hidden sm:inline">${prog.category}</span>
+                            <span class="text-xs font-mono bg-gray-100 text-gray-700 border border-gray-300 px-2 py-0.5 rounded">
+                                <i class="far fa-file-code mr-1 text-blue-600"></i>${prog.filename}
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Jupyter Input Row: In [n]: + Code Box -->
+                    <div class="flex flex-col sm:flex-row items-stretch">
+                        <!-- Left Prompt Column -->
+                        <div class="sm:w-20 flex-shrink-0 flex items-center justify-between sm:justify-end sm:pr-3 pb-1 sm:pb-0 sm:pt-2.5">
+                            <span class="jp-prompt-in font-semibold">In [${prog.inIndex}]:</span>
+                            <!-- Mobile Copy Button -->
+                            <button class="copy-btn sm:hidden inline-flex items-center px-2.5 py-1 text-xs font-medium bg-white border border-gray-300 rounded shadow-sm hover:bg-blue-50 hover:border-blue-400 text-gray-700 transition" data-id="${prog.id}">
+                                <i class="far fa-copy mr-1.5 text-blue-600"></i><span>Copy Code</span>
+                            </button>
+                        </div>
+
+                        <!-- Code Input Container -->
+                        <div class="jp-input-area flex-1 relative group overflow-hidden">
+                            <!-- Desktop Floating Top-Right Copy Button -->
+                            <button class="copy-btn hidden sm:inline-flex items-center px-3 py-1.5 text-xs font-semibold bg-white/95 backdrop-blur border border-gray-300 rounded shadow-sm hover:bg-blue-600 hover:text-white hover:border-blue-600 text-gray-700 transition absolute top-2 right-2 z-10" data-id="${prog.id}" title="Copy clean code to clipboard">
+                                <i class="far fa-copy mr-1.5"></i><span>Copy Code</span>
+                            </button>
+
+                            <pre class="language-${prog.lang}"><code class="language-${prog.lang}">${escapedCode}</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Jupyter Output Row: Out [n]: -->
+                    <div class="jp-output-row flex flex-col sm:flex-row items-stretch mt-2 ${showOutputs ? '' : 'hidden'}">
+                        <div class="sm:w-20 flex-shrink-0 flex items-center sm:justify-end sm:pr-3 pb-1 sm:pb-0 sm:pt-1.5">
+                            <span class="jp-prompt-out font-semibold">Out[${prog.inIndex}]:</span>
+                        </div>
+                        <div class="flex-1 bg-white border border-dashed border-gray-300 rounded px-3.5 py-2 text-xs font-mono-code text-gray-700 whitespace-pre-wrap leading-relaxed">${escapedOutput}</div>
+                    </div>
+                `;
+
+                // Cell click / focus selects active cell
+                cell.addEventListener('click', () => setActiveCell(prog.id));
+                cell.addEventListener('focus', () => setActiveCell(prog.id));
+
+                // Wire up copy buttons in this cell
+                cell.querySelectorAll('.copy-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        setActiveCell(prog.id);
+                        copyToClipboard(prog.code, `Copied Program ${prog.num} (${prog.filename})!`);
+
+                        // Visual feedback on all copy buttons in this cell
+                        cell.querySelectorAll('.copy-btn').forEach(b => {
+                            const span = b.querySelector('span');
+                            const icon = b.querySelector('i');
+                            span.textContent = 'Copied!';
+                            icon.className = 'fas fa-check mr-1.5 text-emerald-500';
+                            b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                            b.classList.remove('hover:bg-blue-600', 'hover:text-white');
+
+                            setTimeout(() => {
+                                span.textContent = 'Copy Code';
+                                icon.className = 'far fa-copy mr-1.5';
+                                b.classList.remove('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+                                b.classList.add('hover:bg-blue-600', 'hover:text-white');
+                            }, 1800);
+                        });
+                    });
+                });
+
+                cellsContainer.appendChild(cell);
+            });
+
+            // Toggle empty search state
+            if (visibleCount === 0) {
+                noResultsBox.classList.remove('hidden');
+            } else {
+                noResultsBox.classList.add('hidden');
             }
 
-            document.getElementById('activeModuleBadge').textContent = modTitle.split(':')[0];
-            
-            modulesData.forEach(mod => {
-                mod.programs.forEach(p => {
-                    if (p.id === progId) {
-                        document.getElementById('activeHeaderTitle').textContent = p.title;
-                    }
-                });
-            });
-        }
-
-        function expandAll() {
-            document.querySelectorAll('.program-card').forEach(card => {
-                card.style.display = 'block';
-            });
-        }
-
-        function collapseAll() {
-            // Optional collapse logic if needed
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            renderApp();
-            if (modulesData.length > 0 && modulesData[0].programs.length > 0) {
-                setActiveProgram(modulesData[0].programs[0].id, modulesData[0].moduleTitle);
+            // Re-run Prism syntax highlighter
+            if (window.Prism) {
+                Prism.highlightAllUnder(cellsContainer);
             }
+        }
 
-            const searchInput = document.getElementById('searchInput');
-            searchInput.addEventListener('input', (e) => {
-                const term = e.target.value.toLowerCase();
-                document.querySelectorAll('.program-card').forEach(card => {
-                    const text = card.textContent.toLowerCase();
-                    if (text.includes(term)) {
-                        card.style.display = 'block';
-                    } else {
-                        card.style.display = 'none';
+        // Select Active Cell & Highlight Sidebar Item
+        function setActiveCell(id) {
+            selectedCellId = id;
+            document.querySelectorAll('.jp-cell').forEach(el => {
+                if (el.id === id) {
+                    el.classList.add('active-cell');
+                } else {
+                    el.classList.remove('active-cell');
+                }
+            });
+
+            document.querySelectorAll('.toc-link').forEach(link => {
+                if (link.dataset.target === id) {
+                    link.classList.add('bg-blue-50', 'text-blue-800', 'border-blue-600', 'font-medium');
+                    link.classList.remove('border-transparent');
+                } else {
+                    link.classList.remove('bg-blue-50', 'text-blue-800', 'border-blue-600', 'font-medium');
+                    link.classList.add('border-transparent');
+                }
+            });
+        }
+
+        // Ctrl+C / Cmd+C support when a cell is focused and no text is highlighted
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'c') {
+                const selection = window.getSelection().toString();
+                if (!selection && selectedCellId) {
+                    const prog = LAB_PROGRAMS.find(p => p.id === selectedCellId);
+                    if (prog) {
+                        e.preventDefault();
+                        copyToClipboard(prog.code, `Copied Program ${prog.num} (${prog.filename}) via shortcut!`);
                     }
-                });
+                }
+            }
+        });
+
+        // Search / Filter events
+        searchInput.addEventListener('input', (e) => {
+            const val = e.target.value;
+            clearSearchBtn.classList.toggle('hidden', val.length === 0);
+            renderCells(val);
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderCells('');
+            searchInput.focus();
+        });
+
+        document.getElementById('reset-filter-btn').addEventListener('click', () => {
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            renderCells('');
+        });
+
+        // Toggle Sample Outputs
+        document.getElementById('toggle-outputs-btn').addEventListener('click', () => {
+            showOutputs = !showOutputs;
+            document.getElementById('outputs-btn-label').textContent = showOutputs ? 'Hide Outputs' : 'Show Outputs';
+            document.querySelectorAll('.jp-output-row').forEach(row => {
+                row.classList.toggle('hidden', !showOutputs);
             });
         });
+
+        // Copy All 11 Programs
+        document.getElementById('copy-all-btn').addEventListener('click', () => {
+            const combined = LAB_PROGRAMS.map(p =>
+                `// ==========================================\n// Program ${p.num}: ${p.title} (${p.filename})\n// ==========================================\n${p.code}`
+            ).join('\n\n\n');
+            copyToClipboard(combined, 'Copied all 11 Java Lab programs to clipboard!');
+        });
+
+        // Sidebar Toggles (Desktop & Mobile)
+        const tocSidebar = document.getElementById('toc-sidebar');
+        const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+
+        function closeMobileSidebar() {
+            tocSidebar.classList.add('-translate-x-full');
+            sidebarBackdrop.classList.add('hidden');
+        }
+
+        document.getElementById('mobile-toc-btn').addEventListener('click', () => {
+            const isClosed = tocSidebar.classList.contains('-translate-x-full');
+            if (isClosed) {
+                tocSidebar.classList.remove('-translate-x-full');
+                sidebarBackdrop.classList.remove('hidden');
+            } else {
+                closeMobileSidebar();
+            }
+        });
+
+        sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+        document.getElementById('toggle-sidebar-btn').addEventListener('click', () => {
+            tocSidebar.classList.toggle('lg:hidden');
+        });
+
+        // Scroll-spy for Sidebar Active Highlighting
+        window.addEventListener('scroll', () => {
+            const scrollPos = window.scrollY + 150;
+            for (let i = LAB_PROGRAMS.length - 1; i >= 0; i--) {
+                const el = document.getElementById(LAB_PROGRAMS[i].id);
+                if (el && el.offsetTop <= scrollPos) {
+                    setActiveCell(LAB_PROGRAMS[i].id);
+                    break;
+                }
+            }
+        }, { passive: true });
+
+        // Initialize Notebook
+        renderIndexes();
+        renderCells();
     </script>
 </body>
 </html>
